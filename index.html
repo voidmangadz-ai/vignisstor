@@ -534,6 +534,7 @@
       border-radius: 12px;
       padding: 10px;
       background: var(--bg);
+      flex-wrap: wrap;
     }
 
     .cart-item img {
@@ -546,17 +547,39 @@
     .qty-box {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .qty-btn {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .qty-input {
+      width: 58px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 0 4px;
+    }
+
+    .remove-item-btn {
+      border: none;
+      background: transparent;
+      color: #E11D48;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 6px;
     }
 
     .modal-backdrop {
@@ -717,6 +740,47 @@
       font-size: 11px;
       color: var(--muted);
       display: block;
+    }
+
+    .multi-thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .multi-thumb-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      background: var(--surface-2);
+    }
+
+    .multi-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .multi-thumb-del {
+      position: absolute;
+      top: 3px;
+      inset-inline-end: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(27, 16, 51, 0.85);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
     }
 
     .error-msg {
@@ -1016,14 +1080,14 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_j2oQkPXx9tLOqABax59WcQ_NHohJ3JU';
 
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v11',
-      ORDERS: 'vignis_orders_v11',
-      CATEGORIES: 'vignis_categories_v11',
-      CART: 'vignis_cart_v11',
-      LANG: 'vignis_lang_v11',
-      THEME: 'vignis_theme_v11',
-      ADMIN_AUTH: 'vignis_admin_auth_v11',
-      MIN_QTYS: 'vignis_min_qtys_v11'
+      PRODUCTS: 'vignis_products_v12',
+      ORDERS: 'vignis_orders_v12',
+      CATEGORIES: 'vignis_categories_v12',
+      CART: 'vignis_cart_v12',
+      LANG: 'vignis_lang_v12',
+      THEME: 'vignis_theme_v12',
+      ADMIN_AUTH: 'vignis_admin_auth_v12',
+      MIN_QTYS: 'vignis_min_qtys_v12'
     };
 
     const WILAYAS = [
@@ -1484,6 +1548,7 @@
         dzd: 'د.ج',
         unitLabel: 'حبة',
         minQtyBadge: 'أقل كمية',
+        removeItem: 'حذف',
         emptyProducts: 'لا توجد منتجات مطابقة للتصفية الحالية.',
         drawerTitle: 'سلة التسوق',
         emptyCart: 'سلتك فارغة حالياً.',
@@ -1552,9 +1617,11 @@
         subCategoryField: 'الفئة الفرعية (من الفئات المتاحة)',
         typeField: 'نوع المنتج',
         imgUrlField: 'الصورة الرئيسية (ارمِ الصورة هنا أو اختر من الجهاز)',
-        extraImgField: 'صورة إضافية ثانية (اختياري - سحب أو اختيار)',
-        dropHint: 'اسحب وأفلت الصورة هنا أو اضغط للاختيار من الجهاز',
-        dropSub: 'يتم تجهيز ورفع الصورة تلقائياً • أو يمكنك لصق رابط مباشر',
+        extraImgField: 'صور إضافية للتشكيلة أو البوكس (يمكن رفع أكثر من 10 صور)',
+        dropHint: 'اسحب وأفلت صورة أو عدة صور هنا أو اضغط للاختيار من الجهاز',
+        dropSub: 'يدعم أكثر من 10 صور للتشكيلات والبوكسات • أو الصق رابطاً إضافياً بالأسفل',
+        addExtraUrlBtn: 'إضافة رابط',
+        clearAllExtraBtn: 'مسح الكل',
         clearImg: 'إزالة',
         accessField: 'رابط التحميل أو بيانات الدخول (للمنتجات الرقمية)',
         saveProduct: 'حفظ المنتج',
@@ -1596,6 +1663,7 @@
         dzd: 'DZD',
         unitLabel: 'unit',
         minQtyBadge: 'Min qty',
+        removeItem: 'Remove',
         emptyProducts: 'No products match the selected filters.',
         drawerTitle: 'Shopping Cart',
         emptyCart: 'Your cart is currently empty.',
@@ -1664,9 +1732,11 @@
         subCategoryField: 'Sub-category (From Available)',
         typeField: 'Product Type',
         imgUrlField: 'Main Image (Drop image here or pick from device)',
-        extraImgField: 'Second Image (Optional - Drop or pick from device)',
-        dropHint: 'Drag & drop an image here or click to choose from device',
-        dropSub: 'Auto-processed & attached • Or paste a direct image URL',
+        extraImgField: 'Box / Assortment Extra Images (Supports 10+ images)',
+        dropHint: 'Drag & drop one or multiple images here or click to choose',
+        dropSub: 'Supports 10+ images for boxes & assortments • Or add a direct URL below',
+        addExtraUrlBtn: 'Add URL',
+        clearAllExtraBtn: 'Clear All',
         clearImg: 'Clear',
         accessField: 'Download Link / Credentials (Digital)',
         saveProduct: 'Save Product',
@@ -1688,7 +1758,7 @@
       }
     };
 
-    function processImageFileToDataUrl(file, maxWidth = 900, quality = 0.82) {
+    function processImageFileToDataUrl(file, maxWidth = 800, quality = 0.78) {
       return new Promise((resolve, reject) => {
         if (!file || !file.type.startsWith('image/')) {
           reject(new Error('Please select a valid image file.'));
@@ -1743,7 +1813,7 @@
 
     function setProductMinQty(productId, minQty) {
       const map = getMinQtyMap();
-      const safeMin = Math.max(1, Number(minQty) || 1);
+      const safeMin = Math.max(1, Math.floor(Number(minQty) || 1));
       map[productId] = safeMin;
       saveJSON(STORAGE_KEYS.MIN_QTYS, map);
       return safeMin;
@@ -1753,12 +1823,12 @@
       const id = typeof productOrId === 'string' ? productOrId : productOrId?.id;
       const map = getMinQtyMap();
       if (id && map[id]) {
-        return Math.max(1, Number(map[id]) || 1);
+        return Math.max(1, Math.floor(Number(map[id]) || 1));
       }
       if (typeof productOrId === 'object' && productOrId?.minQty) {
-        return Math.max(1, Number(productOrId.minQty) || 1);
+        return Math.max(1, Math.floor(Number(productOrId.minQty) || 1));
       }
-      return Math.max(1, Number(fallbackMin) || 1);
+      return Math.max(1, Math.floor(Number(fallbackMin) || 1));
     }
 
     function mapProductFromDb(row) {
@@ -2231,7 +2301,7 @@
       const minQty = resolveProductMinQty(prod, 1);
       const existing = state.cart.find(item => item.productId === productId);
       if (existing) {
-        existing.qty += minQty;
+        existing.qty = Math.max(minQty, (Number(existing.qty) || minQty) + 1);
       } else {
         state.cart.push({ productId, qty: minQty });
       }
@@ -2244,13 +2314,26 @@
       if (idx === -1) return;
       const prod = state.products.find(p => p.id === productId);
       const minQty = resolveProductMinQty(prod, 1);
-      const step = delta > 0 ? minQty : -minQty;
-      const nextQty = state.cart[idx].qty + step;
-      if (nextQty < minQty) {
-        state.cart.splice(idx, 1);
-      } else {
-        state.cart[idx].qty = nextQty;
-      }
+      const currentQty = Math.max(minQty, Number(state.cart[idx].qty) || minQty);
+      const nextQty = currentQty + delta;
+      state.cart[idx].qty = nextQty < minQty ? minQty : nextQty;
+      saveJSON(STORAGE_KEYS.CART, state.cart);
+      updateCartUI();
+    }
+
+    function setExactQty(productId, rawValue) {
+      const idx = state.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+      const prod = state.products.find(p => p.id === productId);
+      const minQty = resolveProductMinQty(prod, 1);
+      const parsed = Math.floor(Number(rawValue));
+      state.cart[idx].qty = (!Number.isFinite(parsed) || parsed < minQty) ? minQty : parsed;
+      saveJSON(STORAGE_KEYS.CART, state.cart);
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.productId !== productId);
       saveJSON(STORAGE_KEYS.CART, state.cart);
       updateCartUI();
     }
@@ -2265,7 +2348,7 @@
         const prod = state.products.find(p => p.id === entry.productId);
         if (!prod) continue;
         const minQty = resolveProductMinQty(prod, 1);
-        const effectiveQty = Math.max(Number(entry.qty) || minQty, minQty);
+        const effectiveQty = Math.max(Math.floor(Number(entry.qty) || minQty), minQty);
         const lineTotal = (Number(prod.price) || 0) * effectiveQty;
         subtotal += lineTotal;
         if (prod.type === 'physical') hasPhysical = true;
@@ -2307,14 +2390,15 @@
         return `
           <div class="cart-item">
             <img src="${img}" alt="${title}" />
-            <div style="flex: 1;">
+            <div style="flex: 1; min-width: 140px;">
               <div style="font-weight: 800; font-size: 14px;">${title}</div>
               <div style="font-size: 12px; color: var(--muted);">${formatDZD(product.price)} / ${t('unitLabel')}${minInfo} • <strong>${formatDZD(lineTotal)}</strong></div>
             </div>
             <div class="qty-box">
               <button type="button" class="qty-btn" data-qty-minus="${product.id}">-</button>
-              <span style="font-weight: 800; min-width: 18px; text-align: center;">${qty}</span>
+              <input type="number" class="qty-input" min="${product.minQty}" step="1" value="${qty}" data-qty-input="${product.id}" aria-label="Quantity" />
               <button type="button" class="qty-btn" data-qty-plus="${product.id}">+</button>
+              <button type="button" class="remove-item-btn" data-remove-item="${product.id}" title="${t('removeItem')}">×</button>
             </div>
           </div>
         `;
@@ -2325,6 +2409,14 @@
       });
       listEl.querySelectorAll('[data-qty-plus]').forEach(b => {
         b.addEventListener('click', () => changeQty(b.getAttribute('data-qty-plus'), 1));
+      });
+      listEl.querySelectorAll('[data-qty-input]').forEach(inp => {
+        const pid = inp.getAttribute('data-qty-input');
+        inp.addEventListener('change', () => setExactQty(pid, inp.value));
+        inp.addEventListener('blur', () => setExactQty(pid, inp.value));
+      });
+      listEl.querySelectorAll('[data-remove-item]').forEach(b => {
+        b.addEventListener('click', () => removeFromCart(b.getAttribute('data-remove-item')));
       });
 
       summaryEl.innerHTML = `
@@ -2704,7 +2796,7 @@
       openModal('trackModalBackdrop');
     }
 
-    function bindDropzone(zoneId, fileInputId, urlInputId, thumbId, clearBtnId) {
+    function bindSingleDropzone(zoneId, fileInputId, urlInputId, thumbId, clearBtnId) {
       const zone = document.getElementById(zoneId);
       const fileInput = document.getElementById(fileInputId);
       const urlInput = document.getElementById(urlInputId);
@@ -2755,6 +2847,95 @@
         fileInput.value = '';
         syncPreview();
       });
+    }
+
+    function bindMultiDropzone(zoneId, fileInputId, urlInputId, addUrlBtnId, clearAllBtnId, gridId, initialList = []) {
+      const zone = document.getElementById(zoneId);
+      const fileInput = document.getElementById(fileInputId);
+      const urlInput = document.getElementById(urlInputId);
+      const addUrlBtn = document.getElementById(addUrlBtnId);
+      const clearAllBtn = document.getElementById(clearAllBtnId);
+      const grid = document.getElementById(gridId);
+
+      let extraImages = Array.isArray(initialList) ? initialList.slice() : [];
+
+      const renderThumbs = () => {
+        if (extraImages.length === 0) {
+          grid.innerHTML = '';
+          return;
+        }
+        grid.innerHTML = extraImages.map((src, idx) => `
+          <div class="multi-thumb-card">
+            <img src="${src}" alt="Extra ${idx + 1}" />
+            <button type="button" class="multi-thumb-del" data-del-extra="${idx}" title="${t('deleteBtn')}">×</button>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('[data-del-extra]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-del-extra'));
+            extraImages.splice(idx, 1);
+            renderThumbs();
+          });
+        });
+      };
+
+      const handleFiles = async (fileList) => {
+        const files = Array.from(fileList || []);
+        for (const file of files) {
+          try {
+            const dataUrl = await processImageFileToDataUrl(file, 760, 0.75);
+            extraImages.push(dataUrl);
+          } catch (err) {
+            console.error(err);
+          }
+        }
+        renderThumbs();
+      };
+
+      zone.addEventListener('click', () => fileInput.click());
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('dragover');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('dragover');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        if (e.dataTransfer?.files?.length) {
+          handleFiles(e.dataTransfer.files);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files?.length) {
+          handleFiles(e.target.files);
+          e.target.value = '';
+        }
+      });
+
+      addUrlBtn.addEventListener('click', () => {
+        const raw = urlInput.value.trim();
+        if (!raw) return;
+        const parts = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+        extraImages.push(...parts);
+        urlInput.value = '';
+        renderThumbs();
+      });
+
+      clearAllBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        extraImages = [];
+        renderThumbs();
+      });
+
+      renderThumbs();
+
+      return {
+        getImages: () => extraImages.slice()
+      };
     }
 
     async function openAdminModal() {
@@ -2868,7 +3049,7 @@
         const initialCat = editingProd?.category || (state.categories[0]?.id || 'accessories');
         const initialSub = editingProd?.subCategory || '';
         const img1Val = editingProd?.gallery?.[0] || '';
-        const img2Val = editingProd?.gallery?.[1] || '';
+        const extraImgsInitial = Array.isArray(editingProd?.gallery) ? editingProd.gallery.slice(1) : [];
 
         const tabEl = document.getElementById('adminTabContent');
         tabEl.innerHTML = `
@@ -2912,12 +3093,12 @@
               <label for="pfNoteAr">${t('noteAr')}</label>
               <input type="text" id="pfNoteAr" value="${editingProd?.noteAr || ''}" />
             </div>
-            <div class="field">
+            <div class="field full">
               <label for="pfNoteEn">${t('noteEn')}</label>
               <input type="text" id="pfNoteEn" value="${editingProd?.noteEn || ''}" />
             </div>
 
-            <div class="field">
+            <div class="field full">
               <label for="pfImg1">${t('imgUrlField')}</label>
               <div class="dropzone" id="dropzoneImg1">
                 <div class="dropzone-info">
@@ -2933,20 +3114,24 @@
               <input type="text" id="pfImg1" value="${img1Val}" placeholder="https://..." />
             </div>
 
-            <div class="field">
-              <label for="pfImg2">${t('extraImgField')}</label>
-              <div class="dropzone" id="dropzoneImg2">
+            <div class="field full">
+              <label for="pfExtraUrl">${t('extraImgField')}</label>
+              <div class="dropzone" id="dropzoneMulti">
                 <div class="dropzone-info">
-                  <img src="${img2Val || DEFAULT_CATEGORIES[0].img}" alt="Preview 2" class="dropzone-thumb" id="thumbImg2" />
+                  <img src="${DEFAULT_CATEGORIES[0].img}" alt="Multi Preview" class="dropzone-thumb" />
                   <div>
                     <span class="dropzone-title">${t('dropHint')}</span>
                     <span class="dropzone-sub">${t('dropSub')}</span>
                   </div>
                 </div>
-                <button type="button" class="btn" id="clearImg2Btn">${t('clearImg')}</button>
+                <button type="button" class="btn" id="clearAllExtraBtn">${t('clearAllExtraBtn')}</button>
               </div>
-              <input type="file" id="fileImg2" accept="image/*" style="display: none;" />
-              <input type="text" id="pfImg2" value="${img2Val}" placeholder="https://..." />
+              <input type="file" id="fileMulti" accept="image/*" multiple style="display: none;" />
+              <div style="display: flex; gap: 8px; margin-top: 6px;">
+                <input type="text" id="pfExtraUrl" placeholder="https://..." style="flex: 1;" />
+                <button type="button" class="btn" id="addExtraUrlBtn">${t('addExtraUrlBtn')}</button>
+              </div>
+              <div class="multi-thumbs-grid" id="multiThumbsGrid"></div>
             </div>
 
             <div class="field full">
@@ -2982,8 +3167,8 @@
           </div>
         `;
 
-        bindDropzone('dropzoneImg1', 'fileImg1', 'pfImg1', 'thumbImg1', 'clearImg1Btn');
-        bindDropzone('dropzoneImg2', 'fileImg2', 'pfImg2', 'thumbImg2', 'clearImg2Btn');
+        bindSingleDropzone('dropzoneImg1', 'fileImg1', 'pfImg1', 'thumbImg1', 'clearImg1Btn');
+        const multiBox = bindMultiDropzone('dropzoneMulti', 'fileMulti', 'pfExtraUrl', 'addExtraUrlBtn', 'clearAllExtraBtn', 'multiThumbsGrid', extraImgsInitial);
 
         document.getElementById('pfCat').addEventListener('change', (e) => {
           document.getElementById('pfSub').innerHTML = renderSubSelectOptions(e.target.value, '');
@@ -2991,9 +3176,9 @@
 
         document.getElementById('productForm').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const img1 = document.getElementById('pfImg1').value.trim() || DEFAULT_CATEGORIES[0].img;
-          const img2 = document.getElementById('pfImg2').value.trim();
-          const gallery = img2 ? [img1, img2] : [img1];
+          const extras = multiBox.getImages();
+          const img1 = document.getElementById('pfImg1').value.trim() || extras[0] || DEFAULT_CATEGORIES[0].img;
+          const gallery = [img1, ...extras];
           const prodId = editingProd ? editingProd.id : `p-${Date.now()}`;
           const minQtyVal = setProductMinQty(prodId, document.getElementById('pfMinQty').value);
           const rawPrice = Number(document.getElementById('pfPrice').value);
@@ -3345,3 +3530,5 @@
       }
     })();
   </script>
+</body>
+</html>
