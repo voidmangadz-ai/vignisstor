@@ -962,17 +962,17 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://jeivbeagybfgonspsrpe.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://jeivbeagybfgonspsrpe.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_j2oQkPXx9tLOqABax59WcQ_NHohJ3JU';
 
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v7',
-      ORDERS: 'vignis_orders_v7',
-      CATEGORIES: 'vignis_categories_v7',
-      CART: 'vignis_cart_v7',
-      LANG: 'vignis_lang_v7',
-      THEME: 'vignis_theme_v7',
-      ADMIN_AUTH: 'vignis_admin_auth_v7'
+      PRODUCTS: 'vignis_products_v8',
+      ORDERS: 'vignis_orders_v8',
+      CATEGORIES: 'vignis_categories_v8',
+      CART: 'vignis_cart_v8',
+      LANG: 'vignis_lang_v8',
+      THEME: 'vignis_theme_v8',
+      ADMIN_AUTH: 'vignis_admin_auth_v8'
     };
 
     const WILAYAS = [
@@ -1546,13 +1546,13 @@
       }
     };
 
+    function getBaseSupabaseUrl() {
+      return String(SUPABASE_URL || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    }
+
     function isSupabaseConfigured() {
-      return (
-        SUPABASE_URL &&
-        SUPABASE_ANON_KEY &&
-        !SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
-        !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
-      );
+      const base = getBaseSupabaseUrl();
+      return Boolean(base && SUPABASE_ANON_KEY && base.startsWith('http'));
     }
 
     function sbHeaders(extra = {}) {
@@ -1636,17 +1636,25 @@
 
     async function sbFetchProducts() {
       if (!isSupabaseConfigured()) return null;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&order=created_at.asc`, {
+      const base = getBaseSupabaseUrl();
+      const res = await fetch(`${base}/rest/v1/products?select=*&order=created_at.asc`, {
         headers: sbHeaders()
       });
-      if (!res.ok) throw new Error('Failed to fetch products');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase products fetch (${res.status}): ${errText}`);
+      }
       const rows = await res.json();
       if (rows.length === 0) {
-        await fetch(`${SUPABASE_URL}/rest/v1/products`, {
+        const seedRes = await fetch(`${base}/rest/v1/products`, {
           method: 'POST',
           headers: sbHeaders({ Prefer: 'return=minimal' }),
           body: JSON.stringify(SEED_PRODUCTS.map(mapProductToDb))
         });
+        if (!seedRes.ok) {
+          const seedErr = await seedRes.text();
+          throw new Error(`Supabase seed (${seedRes.status}): ${seedErr}`);
+        }
         return SEED_PRODUCTS.slice();
       }
       return rows.map(mapProductFromDb);
@@ -1654,51 +1662,71 @@
 
     async function sbUpsertProduct(product) {
       if (!isSupabaseConfigured()) return;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/products?on_conflict=id`, {
+      const base = getBaseSupabaseUrl();
+      const res = await fetch(`${base}/rest/v1/products?on_conflict=id`, {
         method: 'POST',
         headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
         body: JSON.stringify(mapProductToDb(product))
       });
-      if (!res.ok) throw new Error('Failed to save product');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase save product (${res.status}): ${errText}`);
+      }
     }
 
     async function sbDeleteProduct(productId) {
       if (!isSupabaseConfigured()) return;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/products?id=eq.${encodeURIComponent(productId)}`, {
+      const base = getBaseSupabaseUrl();
+      const res = await fetch(`${base}/rest/v1/products?id=eq.${encodeURIComponent(productId)}`, {
         method: 'DELETE',
         headers: sbHeaders({ Prefer: 'return=minimal' })
       });
-      if (!res.ok) throw new Error('Failed to delete product');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase delete product (${res.status}): ${errText}`);
+      }
     }
 
     async function sbFetchOrders() {
       if (!isSupabaseConfigured()) return null;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`, {
+      const base = getBaseSupabaseUrl();
+      const res = await fetch(`${base}/rest/v1/orders?select=*&order=created_at.desc`, {
         headers: sbHeaders()
       });
-      if (!res.ok) throw new Error('Failed to fetch orders');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase orders fetch (${res.status}): ${errText}`);
+      }
       const rows = await res.json();
       return rows.map(mapOrderFromDb);
     }
 
     async function sbInsertOrder(order) {
       if (!isSupabaseConfigured()) return;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      const base = getBaseSupabaseUrl();
+      const res = await fetch(`${base}/rest/v1/orders`, {
         method: 'POST',
         headers: sbHeaders({ Prefer: 'return=minimal' }),
         body: JSON.stringify(mapOrderToDb(order))
       });
-      if (!res.ok) throw new Error('Failed to insert order');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase insert order (${res.status}): ${errText}`);
+      }
     }
 
     async function sbConfirmOrderPayment(orderId) {
       if (!isSupabaseConfigured()) return;
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}`, {
+      const base = getBaseSupabaseUrl();
+      const res = await fetch(`${base}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}`, {
         method: 'PATCH',
         headers: sbHeaders({ Prefer: 'return=minimal' }),
         body: JSON.stringify({ status: 'paid' })
       });
-      if (!res.ok) throw new Error('Failed to update order status');
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase confirm order (${res.status}): ${errText}`);
+      }
     }
 
     let state = {
@@ -2285,6 +2313,7 @@
           await sbInsertOrder(orderObj);
         } catch (err) {
           console.error(err);
+          alert(err.message);
         }
 
         state.cart = [];
@@ -2666,6 +2695,7 @@
             await sbUpsertProduct(payload);
           } catch (err) {
             console.error(err);
+            alert(err.message);
           }
           renderAllCatalog();
           openAdminModal();
@@ -2688,6 +2718,7 @@
               await sbDeleteProduct(id);
             } catch (err) {
               console.error(err);
+              alert(err.message);
             }
             renderAllCatalog();
             openAdminModal();
@@ -2879,6 +2910,7 @@
               await sbConfirmOrderPayment(oid);
             } catch (err) {
               console.error(err);
+              alert(err.message);
             }
             openAdminModal();
           });
