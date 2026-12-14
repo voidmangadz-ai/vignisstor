@@ -73,7 +73,6 @@
       padding: 0 20px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -177,12 +176,6 @@
       border-color: var(--violet-dark);
     }
 
-    .btn-pink {
-      background: var(--pink);
-      color: #FFFFFF;
-      border-color: var(--pink);
-    }
-
     .btn-ghost {
       background: transparent;
     }
@@ -196,7 +189,6 @@
       font-weight: 800;
     }
 
-    /* Hero */
     .hero {
       padding: 28px 0 16px;
     }
@@ -255,7 +247,6 @@
       font-size: 15px;
     }
 
-    /* Category Tiles */
     .tiles-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -330,7 +321,6 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* Filters */
     .catalog-section {
       padding: 24px 0 48px;
     }
@@ -373,7 +363,6 @@
       border-color: var(--pink);
     }
 
-    /* Products Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -515,7 +504,6 @@
       gap: 6px;
     }
 
-    /* Cart Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -582,7 +570,6 @@
       cursor: pointer;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -600,7 +587,7 @@
     }
 
     .modal {
-      width: min(760px, 100%);
+      width: min(820px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
@@ -659,7 +646,6 @@
       object-fit: cover;
     }
 
-    /* Forms */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -705,7 +691,7 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
       margin-top: 8px;
     }
 
@@ -723,6 +709,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .summary-total {
@@ -731,6 +718,75 @@
       border-top: 1px solid var(--border);
       padding-top: 8px;
       margin-top: 4px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+    }
+
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .admin-prod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+
+    .admin-prod-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-prod-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .confirm-hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--violet) 16%, var(--surface-2)), color-mix(in srgb, var(--pink) 14%, var(--surface-2)));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .order-table {
@@ -834,7 +890,6 @@
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="cartDrawerBackdrop" aria-hidden="true">
     <aside class="drawer" role="dialog" aria-label="Cart Drawer">
       <div class="drawer-header">
@@ -847,7 +902,6 @@
     </aside>
   </div>
 
-  <!-- Product Quick View Modal -->
   <div class="modal-backdrop" id="productModalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" id="productModal">
       <div class="modal-header">
@@ -858,7 +912,6 @@
     </div>
   </div>
 
-  <!-- Checkout Modal -->
   <div class="modal-backdrop" id="checkoutModalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" id="checkoutModal">
       <div class="modal-header">
@@ -869,7 +922,6 @@
     </div>
   </div>
 
-  <!-- Order Confirmation Modal -->
   <div class="modal-backdrop" id="confirmModalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" id="confirmModal">
       <div class="modal-header">
@@ -880,7 +932,6 @@
     </div>
   </div>
 
-  <!-- Track Order Modal -->
   <div class="modal-backdrop" id="trackModalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" id="trackModal">
       <div class="modal-header">
@@ -891,7 +942,6 @@
     </div>
   </div>
 
-  <!-- Admin Modal -->
   <div class="modal-backdrop" id="adminModalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" id="adminModal">
       <div class="modal-header">
@@ -904,12 +954,12 @@
 
   <script>
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v3',
-      ORDERS: 'vignis_orders_v3',
-      CART: 'vignis_cart_v3',
-      LANG: 'vignis_lang_v3',
-      THEME: 'vignis_theme_v3',
-      ADMIN_AUTH: 'vignis_admin_auth_v3'
+      PRODUCTS: 'vignis_products_v4',
+      ORDERS: 'vignis_orders_v4',
+      CART: 'vignis_cart_v4',
+      LANG: 'vignis_lang_v4',
+      THEME: 'vignis_theme_v4',
+      ADMIN_AUTH: 'vignis_admin_auth_v4'
     };
 
     const WILAYAS = [
@@ -939,7 +989,7 @@
       { code: '24', ar: 'قالمة', en: 'Guelma', zone: 'north' },
       { code: '25', ar: 'قسنطينة', en: 'Constantine', zone: 'interior' },
       { code: '26', ar: 'المدية', en: 'Medea', zone: 'interior' },
-      { code: '27', ar: 'مستغانم', en: 'Mostaganem', resign: 'north', zone: 'north' },
+      { code: '27', ar: 'مستغانم', en: 'Mostaganem', zone: 'north' },
       { code: '28', ar: 'المسيلة', en: 'Msila', zone: 'interior' },
       { code: '29', ar: 'معسكر', en: 'Mascara', zone: 'north' },
       { code: '30', ar: 'ورقلة', en: 'Ouargla', zone: 'south' },
@@ -1321,6 +1371,10 @@
         errWilaya: 'يرجى اختيار الولاية.',
         errReceipt: 'يرجى إرفاق صورة وصل التحويل البريدي.',
         confirmTitle: 'مبروك! تم تسجيل طلبك بنجاح',
+        confirmSub: 'تم حفظ طلبك وتوليد رقم تتبع خاص بك لمتابعة حالة الدفع والتسليم.',
+        copyOrderId: 'نسخ رقم الطلب',
+        copiedOrderId: 'تم نسخ الرقم',
+        trackNowBtn: 'فتح تتبع طلبي',
         orderNumber: 'رقم الطلب',
         orderStatus: 'حالة الدفع',
         pending: 'قيد المراجعة / بانتظار التأكيد',
@@ -1336,8 +1390,12 @@
         loginBtn: 'دخول',
         logoutBtn: 'خروج',
         errLogin: 'بيانات الدخول غير صحيحة.',
+        kpiProducts: 'المنتجات',
+        kpiOrders: 'الطلبات',
+        kpiPaid: 'مؤكدة الدفع',
+        kpiRevenue: 'إجمالي المبيعات',
         addProductTab: 'إضافة / تعديل منتج',
-        productsTab: 'المنتجات (15+)',
+        productsTab: 'المنتجات',
         ordersTab: 'الطلبات وتأكيد الدفع',
         nameAr: 'الاسم بالعربية',
         nameEn: 'الاسم بالإنجليزية',
@@ -1405,7 +1463,11 @@
         errPhone: 'Please enter a valid Algerian phone number (e.g. 0550123456).',
         errWilaya: 'Please select a wilaya.',
         errReceipt: 'Please upload a payment receipt image.',
-        confirmTitle: 'Order Confirmed! Thank You',
+        confirmTitle: 'Congratulations! Order Placed',
+        confirmSub: 'Your order is recorded with a tracking ID to follow payment and delivery.',
+        copyOrderId: 'Copy Order ID',
+        copiedOrderId: 'Copied ID',
+        trackNowBtn: 'Track My Order',
         orderNumber: 'Order Number',
         orderStatus: 'Payment Status',
         pending: 'Pending Confirmation',
@@ -1421,6 +1483,10 @@
         loginBtn: 'Sign In',
         logoutBtn: 'Sign Out',
         errLogin: 'Invalid credentials.',
+        kpiProducts: 'Products',
+        kpiOrders: 'Orders',
+        kpiPaid: 'Confirmed',
+        kpiRevenue: 'Total Volume',
         addProductTab: 'Add / Edit Product',
         productsTab: 'Catalog',
         ordersTab: 'Orders & Payments',
@@ -2049,11 +2115,20 @@
       }
 
       document.getElementById('confirmModalBody').innerHTML = `
-        <div class="summary-box" style="gap: 10px;">
-          <div class="summary-row">
-            <span>${t('orderNumber')}</span>
-            <strong style="font-size: 18px; color: var(--violet);">${order.id}</strong>
+        <div class="confirm-hero">
+          <div style="font-size: 13px; color: var(--muted); margin-bottom: 6px;">${t('confirmSub')}</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div>
+              <span style="font-size: 12px; color: var(--muted); display: block;">${t('orderNumber')}</span>
+              <strong style="font-size: 22px; color: var(--violet);">${order.id}</strong>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn" id="copyOrderIdBtn">${t('copyOrderId')}</button>
+              <button type="button" class="btn btn-primary" id="openTrackFromConfirmBtn">${t('trackNowBtn')}</button>
+            </div>
           </div>
+        </div>
+        <div class="summary-box" style="gap: 10px;">
           <div class="summary-row">
             <span>${t('orderStatus')}</span>
             <span class="status-pill ${order.status === 'paid' ? 'status-paid' : 'status-pending'}">
@@ -2065,15 +2140,29 @@
             <strong>${order.customerName}</strong>
           </div>
           <div class="summary-row">
+            <span>${t('wilaya')}</span>
+            <strong>${state.lang === 'ar' ? order.wilayaAr : order.wilayaEn}</strong>
+          </div>
+          <div class="summary-row">
             <span>${t('total')}</span>
-            <strong>${formatDZD(order.total)}</strong>
+            <strong class="price-text">${formatDZD(order.total)}</strong>
           </div>
         </div>
         ${digitalBlock}
       `;
+
+      document.getElementById('copyOrderIdBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(order.id);
+        document.getElementById('copyOrderIdBtn').textContent = t('copiedOrderId');
+      });
+
+      document.getElementById('openTrackFromConfirmBtn').addEventListener('click', () => {
+        closeModal('confirmModalBackdrop');
+        openTrackModal(order.id);
+      });
     }
 
-    function openTrackModal() {
+    function openTrackModal(prefillQuery = '') {
       const renderList = (query = '') => {
         const cleanQ = query.trim().toLowerCase();
         const matches = state.orders.filter(o =>
@@ -2112,7 +2201,7 @@
 
       document.getElementById('trackModalBody').innerHTML = `
         <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-          <input type="text" id="trackSearchInput" placeholder="${t('trackPlaceholder')}" style="flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--bg);" />
+          <input type="text" id="trackSearchInput" value="${prefillQuery}" placeholder="${t('trackPlaceholder')}" style="flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--bg);" />
           <button type="button" class="btn btn-primary" id="trackSearchBtn">${t('trackSearch')}</button>
         </div>
         <div id="trackResultsContainer"></div>
@@ -2125,7 +2214,7 @@
         renderList(e.target.value);
       });
 
-      renderList('');
+      renderList(prefillQuery);
       openModal('trackModalBackdrop');
     }
 
@@ -2153,7 +2242,7 @@
           e.preventDefault();
           const u = document.getElementById('admUser').value.trim();
           const p = document.getElementById('admPass').value.trim();
-          if (u === 'admin' && p === 'vignis2026') {
+          if (u === 'vantiko' && p === 'vantiko') {
             state.adminAuth = true;
             localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
             openAdminModal();
@@ -2166,8 +2255,29 @@
       }
 
       const editingProd = state.products.find(p => p.id === state.editingProductId) || null;
+      const paidCount = state.orders.filter(o => o.status === 'paid').length;
+      const totalRevenue = state.orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
 
       body.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">${t('kpiProducts')}</span>
+            <span class="kpi-val">${state.products.length}</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">${t('kpiOrders')}</span>
+            <span class="kpi-val">${state.orders.length}</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">${t('kpiPaid')}</span>
+            <span class="kpi-val">${paidCount}</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">${t('kpiRevenue')}</span>
+            <span class="kpi-val" style="color: var(--violet);">${totalRevenue.toLocaleString('en-US')}</span>
+          </div>
+        </div>
+
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="button" class="btn btn-primary" id="tabAddProd">${t('addProductTab')}</button>
@@ -2245,18 +2355,25 @@
 
           <h3 style="margin: 0 0 10px; font-size: 16px;">${t('productsTab')} (${state.products.length})</h3>
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            ${state.products.map(p => `
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; flex-wrap: wrap;">
-                <div>
-                  <strong>${state.lang === 'ar' ? p.nameAr : p.nameEn}</strong>
-                  <span style="font-size: 12px; color: var(--muted);"> • ${formatDZD(p.price)}</span>
+            ${state.products.map(p => {
+              const oneThumb = (p.gallery && p.gallery[0]) || CATEGORIES[0].img;
+              const pName = state.lang === 'ar' ? p.nameAr : p.nameEn;
+              return `
+                <div class="admin-prod-row">
+                  <div class="admin-prod-left">
+                    <img src="${oneThumb}" alt="${pName}" class="admin-prod-thumb" />
+                    <div>
+                      <div style="font-weight: 800; font-size: 14px;">${pName}</div>
+                      <div style="font-size: 12px; color: var(--muted);">${formatDZD(p.price)} • ${p.type === 'digital' ? t('digital') : t('physical')}</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 6px;">
+                    <button type="button" class="btn" data-edit-prod="${p.id}">${t('editBtn')}</button>
+                    <button type="button" class="btn" data-del-prod="${p.id}">${t('deleteBtn')}</button>
+                  </div>
                 </div>
-                <div style="display: flex; gap: 6px;">
-                  <button type="button" class="btn" data-edit-prod="${p.id}">${t('editBtn')}</button>
-                  <button type="button" class="btn" data-del-prod="${p.id}">${t('deleteBtn')}</button>
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `;
 
@@ -2357,7 +2474,7 @@
             const oid = btn.getAttribute('data-confirm-pay');
             state.orders = state.orders.map(o => o.id === oid ? { ...o, status: 'paid' } : o);
             saveJSON(STORAGE_KEYS.ORDERS, state.orders);
-            renderOrdersTab();
+            openAdminModal();
           });
         });
       };
@@ -2369,12 +2486,15 @@
       openModal('adminModalBackdrop');
     }
 
-    // Secret trigger: 5 rapid clicks on brand mark/name reveals Admin button
     document.getElementById('brandBtn').addEventListener('click', () => {
       state.secretClicks += 1;
       if (state.secretClicks >= 5) {
-        state.adminUnlocked = true;
-        document.getElementById('adminBtn').style.display = 'inline-flex';
+        state.secretClicks = 0;
+        state.adminUnlocked = !state.adminUnlocked;
+        document.getElementById('adminBtn').style.display = state.adminUnlocked ? 'inline-flex' : 'none';
+        if (!state.adminUnlocked) {
+          closeModal('adminModalBackdrop');
+        }
       }
       state.selectedCategory = 'all';
       state.selectedSubCategory = 'all';
@@ -2410,7 +2530,7 @@
     document.getElementById('closeTrackModal').addEventListener('click', () => closeModal('trackModalBackdrop'));
     document.getElementById('closeAdminModal').addEventListener('click', () => closeModal('adminModalBackdrop'));
 
-    document.getElementById('trackOrderBtn').addEventListener('click', openTrackModal);
+    document.getElementById('trackOrderBtn').addEventListener('click', () => openTrackModal(''));
     document.getElementById('adminBtn').addEventListener('click', openAdminModal);
 
     applyLangAndTheme();
