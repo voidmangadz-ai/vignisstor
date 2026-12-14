@@ -669,6 +669,55 @@
       font-size: 14px;
     }
 
+    .dropzone {
+      border: 2px dashed color-mix(in srgb, var(--violet) 45%, var(--border));
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--pink);
+      background: color-mix(in srgb, var(--violet) 12%, var(--surface-2));
+      transform: translateY(-1px);
+    }
+
+    .dropzone-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dropzone-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .dropzone-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
     .error-msg {
       color: #E11D48;
       font-size: 12px;
@@ -966,13 +1015,13 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_j2oQkPXx9tLOqABax59WcQ_NHohJ3JU';
 
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v9',
-      ORDERS: 'vignis_orders_v9',
-      CATEGORIES: 'vignis_categories_v9',
-      CART: 'vignis_cart_v9',
-      LANG: 'vignis_lang_v9',
-      THEME: 'vignis_theme_v9',
-      ADMIN_AUTH: 'vignis_admin_auth_v9'
+      PRODUCTS: 'vignis_products_v10',
+      ORDERS: 'vignis_orders_v10',
+      CATEGORIES: 'vignis_categories_v10',
+      CART: 'vignis_cart_v10',
+      LANG: 'vignis_lang_v10',
+      THEME: 'vignis_theme_v10',
+      ADMIN_AUTH: 'vignis_admin_auth_v10'
     };
 
     const WILAYAS = [
@@ -1479,8 +1528,11 @@
         categoryField: 'الفئة الرئيسية',
         subCategoryField: 'الفئة الفرعية (من الفئات المتاحة)',
         typeField: 'نوع المنتج',
-        imgUrlField: 'رابط الصورة الرئيسية',
-        extraImgField: 'صورة إضافية ثانية (اختياري)',
+        imgUrlField: 'الصورة الرئيسية (ارمِ الصورة هنا أو اختر من الجهاز)',
+        extraImgField: 'صورة إضافية ثانية (اختياري - سحب أو اختيار)',
+        dropHint: 'اسحب وأفلت الصورة هنا أو اضغط للاختيار من الجهاز',
+        dropSub: 'يتم تجهيز ورفع الصورة تلقائياً • أو يمكنك لصق رابط مباشر',
+        clearImg: 'إزالة',
         accessField: 'رابط التحميل أو بيانات الدخول (للمنتجات الرقمية)',
         saveProduct: 'حفظ المنتج',
         addMainCatTitle: 'إضافة فئة رئيسية جديدة',
@@ -1585,8 +1637,11 @@
         categoryField: 'Main Category',
         subCategoryField: 'Sub-category (From Available)',
         typeField: 'Product Type',
-        imgUrlField: 'Main Image URL',
-        extraImgField: 'Second Gallery Image URL (Optional)',
+        imgUrlField: 'Main Image (Drop image here or pick from device)',
+        extraImgField: 'Second Image (Optional - Drop or pick from device)',
+        dropHint: 'Drag & drop an image here or click to choose from device',
+        dropSub: 'Auto-processed & attached • Or paste a direct image URL',
+        clearImg: 'Clear',
         accessField: 'Download Link / Credentials (Digital)',
         saveProduct: 'Save Product',
         addMainCatTitle: 'Add New Main Category',
@@ -1606,6 +1661,37 @@
         editBtn: 'Edit'
       }
     };
+
+    function processImageFileToDataUrl(file, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid image file.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Failed to load image.'));
+          img.src = String(reader.result || '');
+        };
+        reader.onerror = () => reject(new Error('Failed to read file.'));
+        reader.readAsDataURL(file);
+      });
+    }
 
     function getBaseSupabaseUrl() {
       return String(SUPABASE_URL || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
@@ -1818,6 +1904,22 @@
 
     function saveJSON(key, val) {
       localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function ensureGamingCategory() {
+      const hasGaming = state.categories.some(c => c.id === 'gaming');
+      if (!hasGaming) {
+        const gamingCat = DEFAULT_CATEGORIES.find(c => c.id === 'gaming');
+        if (gamingCat) {
+          const foodIdx = state.categories.findIndex(c => c.id === 'food');
+          if (foodIdx !== -1) {
+            state.categories.splice(foodIdx, 0, gamingCat);
+          } else {
+            state.categories.push(gamingCat);
+          }
+          saveJSON(STORAGE_KEYS.CATEGORIES, state.categories);
+        }
+      }
     }
 
     function t(key) {
@@ -2527,6 +2629,59 @@
       openModal('trackModalBackdrop');
     }
 
+    function bindDropzone(zoneId, fileInputId, urlInputId, thumbId, clearBtnId) {
+      const zone = document.getElementById(zoneId);
+      const fileInput = document.getElementById(fileInputId);
+      const urlInput = document.getElementById(urlInputId);
+      const thumb = document.getElementById(thumbId);
+      const clearBtn = document.getElementById(clearBtnId);
+
+      const syncPreview = () => {
+        const val = urlInput.value.trim();
+        thumb.src = val || DEFAULT_CATEGORIES[0].img;
+      };
+
+      const handleFile = async (file) => {
+        if (!file) return;
+        try {
+          const dataUrl = await processImageFileToDataUrl(file);
+          urlInput.value = dataUrl;
+          syncPreview();
+        } catch (err) {
+          alert(err.message);
+        }
+      };
+
+      zone.addEventListener('click', () => fileInput.click());
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('dragover');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('dragover');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        const droppedFile = e.dataTransfer?.files?.[0];
+        handleFile(droppedFile);
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const pickedFile = e.target.files?.[0];
+        handleFile(pickedFile);
+      });
+
+      urlInput.addEventListener('input', syncPreview);
+
+      clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        urlInput.value = '';
+        fileInput.value = '';
+        syncPreview();
+      });
+    }
+
     async function openAdminModal() {
       const body = document.getElementById('adminModalBody');
       if (!state.adminAuth) {
@@ -2636,6 +2791,8 @@
         const editingProd = state.products.find(p => p.id === state.editingProductId) || null;
         const initialCat = editingProd?.category || (state.categories[0]?.id || 'accessories');
         const initialSub = editingProd?.subCategory || '';
+        const img1Val = editingProd?.gallery?.[0] || '';
+        const img2Val = editingProd?.gallery?.[1] || '';
 
         const tabEl = document.getElementById('adminTabContent');
         tabEl.innerHTML = `
@@ -2679,14 +2836,39 @@
               <label for="pfNoteEn">${t('noteEn')}</label>
               <input type="text" id="pfNoteEn" value="${editingProd?.noteEn || ''}" />
             </div>
+
             <div class="field">
               <label for="pfImg1">${t('imgUrlField')}</label>
-              <input type="text" id="pfImg1" value="${editingProd?.gallery?.[0] || DEFAULT_CATEGORIES[0].img}" />
+              <div class="dropzone" id="dropzoneImg1">
+                <div class="dropzone-info">
+                  <img src="${img1Val || DEFAULT_CATEGORIES[0].img}" alt="Preview 1" class="dropzone-thumb" id="thumbImg1" />
+                  <div>
+                    <span class="dropzone-title">${t('dropHint')}</span>
+                    <span class="dropzone-sub">${t('dropSub')}</span>
+                  </div>
+                </div>
+                <button type="button" class="btn" id="clearImg1Btn">${t('clearImg')}</button>
+              </div>
+              <input type="file" id="fileImg1" accept="image/*" style="display: none;" />
+              <input type="text" id="pfImg1" value="${img1Val}" placeholder="https://..." />
             </div>
+
             <div class="field">
               <label for="pfImg2">${t('extraImgField')}</label>
-              <input type="text" id="pfImg2" value="${editingProd?.gallery?.[1] || ''}" />
+              <div class="dropzone" id="dropzoneImg2">
+                <div class="dropzone-info">
+                  <img src="${img2Val || DEFAULT_CATEGORIES[0].img}" alt="Preview 2" class="dropzone-thumb" id="thumbImg2" />
+                  <div>
+                    <span class="dropzone-title">${t('dropHint')}</span>
+                    <span class="dropzone-sub">${t('dropSub')}</span>
+                  </div>
+                </div>
+                <button type="button" class="btn" id="clearImg2Btn">${t('clearImg')}</button>
+              </div>
+              <input type="file" id="fileImg2" accept="image/*" style="display: none;" />
+              <input type="text" id="pfImg2" value="${img2Val}" placeholder="https://..." />
             </div>
+
             <div class="field full">
               <label for="pfAccess">${t('accessField')}</label>
               <input type="text" id="pfAccess" value="${editingProd?.accessInfo || ''}" />
@@ -2719,6 +2901,9 @@
             }).join('')}
           </div>
         `;
+
+        bindDropzone('dropzoneImg1', 'fileImg1', 'pfImg1', 'thumbImg1', 'clearImg1Btn');
+        bindDropzone('dropzoneImg2', 'fileImg2', 'pfImg2', 'thumbImg2', 'clearImg2Btn');
 
         document.getElementById('pfCat').addEventListener('change', (e) => {
           document.getElementById('pfSub').innerHTML = renderSubSelectOptions(e.target.value, '');
@@ -3058,6 +3243,7 @@
 
     (async function initApp() {
       applyLangAndTheme();
+      ensureGamingCategory();
       renderAllCatalog();
       updateCartUI();
       try {
