@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vignis Stor | فيقنس ستور - متجر جزائري متكامل</title>
-  <meta name="description" content="Vignis Stor (فيقنس ستور): متجر جزائري حديث للإكسسوارات، الدورات الرقمية، المنتجات والحسابات الرقمية، والحلويات والمأكولات مع توصيل لـ 58 ولاية." />
+  <meta name="description" content="Vignis Stor (فيقنس ستور): متجر جزائري حديث للإكسسوارات، الدورات الرقمية، المنتجات والحسابات الرقمية، الألعاب الإلكترونية، والحلويات والمأكولات مع توصيل لـ 58 ولاية." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -249,7 +249,7 @@
 
     .tiles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin-top: 18px;
     }
@@ -877,7 +877,7 @@
         <div class="hero-overlay">
           <span class="hero-kicker" id="heroKicker">مشروع تخرج • السوق الجزائري • 58 ولاية</span>
           <h1 id="heroTitle">تسوق منتجات ملموسة ورقمية بجودة عالية</h1>
-          <p id="heroDesc">إكسسوارات مختارة، دورات متخصصة، حسابات ومنتجات رقمية، وحلويات ومأكولات طازجة مع توصيل للمنزل أو مكتب ZR Express.</p>
+          <p id="heroDesc">إكسسوارات مختارة، دورات متخصصة، حسابات ومنتجات رقمية، ألعاب إلكترونية، وحلويات ومأكولات طازجة مع توصيل للمنزل أو مكتب ZR Express.</p>
         </div>
       </div>
 
@@ -962,17 +962,17 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://jeivbeagybfgonspsrpe.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://jeivbeagybfgonspsrpe.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_j2oQkPXx9tLOqABax59WcQ_NHohJ3JU';
 
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v8',
-      ORDERS: 'vignis_orders_v8',
-      CATEGORIES: 'vignis_categories_v8',
-      CART: 'vignis_cart_v8',
-      LANG: 'vignis_lang_v8',
-      THEME: 'vignis_theme_v8',
-      ADMIN_AUTH: 'vignis_admin_auth_v8'
+      PRODUCTS: 'vignis_products_v9',
+      ORDERS: 'vignis_orders_v9',
+      CATEGORIES: 'vignis_categories_v9',
+      CART: 'vignis_cart_v9',
+      LANG: 'vignis_lang_v9',
+      THEME: 'vignis_theme_v9',
+      ADMIN_AUTH: 'vignis_admin_auth_v9'
     };
 
     const WILAYAS = [
@@ -1071,6 +1071,19 @@
         subs: [
           { id: 'accounts', ar: 'حسابات رقمية', en: 'Accounts' },
           { id: 'digital-products', ar: 'منتجات رقمية', en: 'Digital products' }
+        ]
+      },
+      {
+        id: 'gaming',
+        ar: 'ألعاب إلكترونية',
+        en: 'Gaming',
+        subAr: 'حسابات، تفعيلات وشحن',
+        subEn: 'Accounts, activations & top-up',
+        img: 'https://static.vecteezy.com/system/resources/previews/070/704/901/large_2x/modern-workspace-with-web-marketing-concept-laptop-office-supplies-and-creative-wall-graphics-photo.jpeg',
+        subs: [
+          { id: 'accounts', ar: 'حسابات', en: 'Accounts' },
+          { id: 'activations', ar: 'تفعيلات', en: 'Activations' },
+          { id: 'top-up', ar: 'شحن', en: 'Top-up' }
         ]
       },
       {
@@ -1234,6 +1247,54 @@
         accessInfo: 'تحميل الكتاب (PDF): https://files.vignis-stor.example.com/local-store-guide.pdf'
       },
       {
+        id: 'p-16',
+        nameAr: 'حساب ألعاب جاهز بمستوى ومحتوى مميز',
+        nameEn: 'Ready-to-Play Gaming Account',
+        noteAr: 'حساب لعبة مضمون مع بيانات دخول كاملة للتسليم بعد التأكيد.',
+        noteEn: 'Verified gaming account with full login credentials after confirmation.',
+        price: 4900,
+        category: 'gaming',
+        subCategory: 'accounts',
+        type: 'digital',
+        gallery: [
+          'https://static.vecteezy.com/system/resources/previews/070/704/901/large_2x/modern-workspace-with-web-marketing-concept-laptop-office-supplies-and-creative-wall-graphics-photo.jpeg',
+          'https://as1.ftcdn.net/v2/jpg/18/85/17/68/1000_F_1885176868_lDIMlFnJJOw1iztmsdbZnHygyPfdxqok.jpg'
+        ],
+        accessInfo: 'حساب الألعاب: game_acc_dz01 | كلمة المرور: Play#2026'
+      },
+      {
+        id: 'p-17',
+        nameAr: 'تفعيل اشتراك أو إضافة ألعاب رقمية',
+        nameEn: 'Game Pass & Add-on Activation',
+        noteAr: 'مفتاح تفعيل رقمي يُسلّم فور تأكيد الدفع.',
+        noteEn: 'Digital activation code delivered upon payment confirmation.',
+        price: 2700,
+        category: 'gaming',
+        subCategory: 'activations',
+        type: 'digital',
+        gallery: [
+          'https://as1.ftcdn.net/v2/jpg/18/85/17/68/1000_F_1885176868_lDIMlFnJJOw1iztmsdbZnHygyPfdxqok.jpg',
+          'https://img.magnific.com/premium-photo/person-typing-laptop-with-digital-marketing-icons-showcasing-online-strategy-seo-modern-workspace_1317057-28067.jpg?semt=ais_hybrid&w=740&q=80'
+        ],
+        accessInfo: 'كود التفعيل: VGN-ACT-GAME-882'
+      },
+      {
+        id: 'p-18',
+        nameAr: 'شحن رصيد وعملات داخل الألعاب الإلكترونية',
+        nameEn: 'In-Game Currency & Top-Up Pack',
+        noteAr: 'شحن سريع للرصيد أو العملات الرقمية للألعاب بعد تأكيد الطلب.',
+        noteEn: 'Fast in-game credits or currency top-up after order confirmation.',
+        price: 2200,
+        category: 'gaming',
+        subCategory: 'top-up',
+        type: 'digital',
+        gallery: [
+          'https://img.magnific.com/premium-photo/person-typing-laptop-with-digital-marketing-icons-showcasing-online-strategy-seo-modern-workspace_1317057-28067.jpg?semt=ais_hybrid&w=740&q=80',
+          'https://static.vecteezy.com/system/resources/previews/070/704/901/large_2x/modern-workspace-with-web-marketing-concept-laptop-office-supplies-and-creative-wall-graphics-photo.jpeg'
+        ],
+        accessInfo: 'رمز الشحن: VGN-TOPUP-550'
+      },
+      {
         id: 'p-10',
         nameAr: 'كيك شوكولاتة غني بطبقة لامعة',
         nameEn: 'Glossy Dark Chocolate Celebration Cake',
@@ -1341,7 +1402,7 @@
         light: 'فاتح',
         heroKicker: 'مشروع تخرج • السوق الجزائري • 58 ولاية',
         heroTitle: 'تسوق منتجات ملموسة ورقمية بجودة عالية',
-        heroDesc: 'إكسسوارات مختارة، دورات متخصصة، حسابات ومنتجات رقمية، وحلويات ومأكولات طازجة مع توصيل للمنزل أو مكتب ZR Express.',
+        heroDesc: 'إكسسوارات مختارة، دورات متخصصة، حسابات ومنتجات رقمية، ألعاب إلكترونية، وحلويات ومأكولات طازجة مع توصيل للمنزل أو مكتب ZR Express.',
         all: 'الكل',
         allSub: 'جميع الأقسام الفرعية',
         noSub: 'بدون فئة فرعية',
@@ -1447,7 +1508,7 @@
         light: 'Light',
         heroKicker: 'Graduation Project • Algerian Market • 58 Wilayas',
         heroTitle: 'Shop Physical & Digital Goods Built for Algeria',
-        heroDesc: 'Curated accessories, practical courses, digital accounts and assets, and fresh food with home or ZR Express office delivery.',
+        heroDesc: 'Curated accessories, practical courses, digital accounts and assets, gaming accounts, activations & top-up, and fresh food with home or ZR Express office delivery.',
         all: 'All',
         allSub: 'All Sub-categories',
         noSub: 'No sub-category',
