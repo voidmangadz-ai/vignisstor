@@ -249,21 +249,9 @@
 
     .tiles-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-top: 18px;
-    }
-
-    @media (max-width: 900px) {
-      .tiles-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 520px) {
-      .tiles-grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .cat-tile {
@@ -587,7 +575,7 @@
     }
 
     .modal {
-      width: min(820px, 100%);
+      width: min(840px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
@@ -781,6 +769,27 @@
       flex-shrink: 0;
     }
 
+    .sub-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sub-pill-tag button {
+      border: none;
+      background: transparent;
+      color: #E11D48;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
     .confirm-hero {
       background: linear-gradient(135deg, color-mix(in srgb, var(--violet) 16%, var(--surface-2)), color-mix(in srgb, var(--pink) 14%, var(--surface-2)));
       border: 1px solid var(--border);
@@ -953,13 +962,17 @@
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://jeivbeagybfgonspsrpe.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_publishable_j2oQkPXx9tLOqABax59WcQ_NHohJ3JU';
+
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v4',
-      ORDERS: 'vignis_orders_v4',
-      CART: 'vignis_cart_v4',
-      LANG: 'vignis_lang_v4',
-      THEME: 'vignis_theme_v4',
-      ADMIN_AUTH: 'vignis_admin_auth_v4'
+      PRODUCTS: 'vignis_products_v7',
+      ORDERS: 'vignis_orders_v7',
+      CATEGORIES: 'vignis_categories_v7',
+      CART: 'vignis_cart_v7',
+      LANG: 'vignis_lang_v7',
+      THEME: 'vignis_theme_v7',
+      ADMIN_AUTH: 'vignis_admin_auth_v7'
     };
 
     const WILAYAS = [
@@ -1029,7 +1042,7 @@
       south: { home: 1150, stopdesk: 750 }
     };
 
-    const CATEGORIES = [
+    const DEFAULT_CATEGORIES = [
       {
         id: 'accessories',
         ar: 'إكسسوارات',
@@ -1088,8 +1101,7 @@
         type: 'physical',
         gallery: [
           'https://www.internationalleatherclub.com/wp-content/uploads/2023/12/Leather-Bag-2-Why-Photography-Matters-1024x753.png',
-          'http://blogs.flixstudio.io/wp-content/uploads/2025/01/df80c73e-6307-4085-bf1f-24e446ca2815.png',
-          'https://media.istockphoto.com/id/1135486745/photo/womens-accessories.jpg?s=612x612&w=0&k=20&c=zHPedfFGVpsNvlQYU5l8taXjNWzhwDRrI9mr8j_VWlY='
+          'http://blogs.flixstudio.io/wp-content/uploads/2025/01/df80c73e-6307-4085-bf1f-24e446ca2815.png'
         ],
         accessInfo: ''
       },
@@ -1332,6 +1344,7 @@
         heroDesc: 'إكسسوارات مختارة، دورات متخصصة، حسابات ومنتجات رقمية، وحلويات ومأكولات طازجة مع توصيل للمنزل أو مكتب ZR Express.',
         all: 'الكل',
         allSub: 'جميع الأقسام الفرعية',
+        noSub: 'بدون فئة فرعية',
         digital: 'رقمي',
         physical: 'ملموس',
         addToCart: 'أضف إلى السلة',
@@ -1368,7 +1381,6 @@
         submitOrder: 'تأكيد وإرسال الطلب',
         errName: 'يرجى إدخال الاسم الكامل.',
         errPhone: 'يرجى إدخال رقم هاتف جزائري صحيح (مثال: 0550123456).',
-        errWilaya: 'يرجى اختيار الولاية.',
         errReceipt: 'يرجى إرفاق صورة وصل التحويل البريدي.',
         confirmTitle: 'مبروك! تم تسجيل طلبك بنجاح',
         confirmSub: 'تم حفظ طلبك وتوليد رقم تتبع خاص بك لمتابعة حالة الدفع والتسليم.',
@@ -1395,6 +1407,7 @@
         kpiPaid: 'مؤكدة الدفع',
         kpiRevenue: 'إجمالي المبيعات',
         addProductTab: 'إضافة / تعديل منتج',
+        categoriesTab: 'إدارة الفئات',
         productsTab: 'المنتجات',
         ordersTab: 'الطلبات وتأكيد الدفع',
         nameAr: 'الاسم بالعربية',
@@ -1402,13 +1415,25 @@
         noteAr: 'وصف مختصر بالعربية',
         noteEn: 'وصف مختصر بالإنجليزية',
         priceDzd: 'السعر (د.ج)',
-        categoryField: 'القسم الرئيسي',
-        subCategoryField: 'القسم الفرعي',
+        categoryField: 'الفئة الرئيسية',
+        subCategoryField: 'الفئة الفرعية (من الفئات المتاحة)',
         typeField: 'نوع المنتج',
-        imgUrlField: 'رابط صورة أو رفع صورة من الجهاز',
+        imgUrlField: 'رابط الصورة الرئيسية',
         extraImgField: 'صورة إضافية ثانية (اختياري)',
         accessField: 'رابط التحميل أو بيانات الدخول (للمنتجات الرقمية)',
         saveProduct: 'حفظ المنتج',
+        addMainCatTitle: 'إضافة فئة رئيسية جديدة',
+        addSubCatTitle: 'إضافة فئة فرعية إلى فئة رئيسية',
+        catNameAr: 'اسم الفئة بالعربية',
+        catNameEn: 'اسم الفئة بالإنجليزية',
+        catSubAr: 'وصف مختصر بالعربية',
+        catSubEn: 'وصف مختصر بالإنجليزية',
+        catImgUrl: 'رابط صورة الفئة',
+        saveMainCatBtn: 'إضافة الفئة الرئيسية للمتجر',
+        targetMainCat: 'اختر الفئة الرئيسية',
+        subCatNameAr: 'اسم الفئة الفرعية بالعربية',
+        subCatNameEn: 'اسم الفئة الفرعية بالإنجليزية',
+        saveSubCatBtn: 'إضافة الفئة الفرعية',
         confirmPayment: 'تأكيد الدفع',
         deleteBtn: 'حذف',
         editBtn: 'تعديل'
@@ -1425,6 +1450,7 @@
         heroDesc: 'Curated accessories, practical courses, digital accounts and assets, and fresh food with home or ZR Express office delivery.',
         all: 'All',
         allSub: 'All Sub-categories',
+        noSub: 'No sub-category',
         digital: 'Digital',
         physical: 'Physical',
         addToCart: 'Add to cart',
@@ -1461,7 +1487,6 @@
         submitOrder: 'Place Order',
         errName: 'Please enter your full name.',
         errPhone: 'Please enter a valid Algerian phone number (e.g. 0550123456).',
-        errWilaya: 'Please select a wilaya.',
         errReceipt: 'Please upload a payment receipt image.',
         confirmTitle: 'Congratulations! Order Placed',
         confirmSub: 'Your order is recorded with a tracking ID to follow payment and delivery.',
@@ -1488,6 +1513,7 @@
         kpiPaid: 'Confirmed',
         kpiRevenue: 'Total Volume',
         addProductTab: 'Add / Edit Product',
+        categoriesTab: 'Categories & Subs',
         productsTab: 'Catalog',
         ordersTab: 'Orders & Payments',
         nameAr: 'Arabic Name',
@@ -1495,27 +1521,196 @@
         noteAr: 'Arabic Short Note',
         noteEn: 'English Short Note',
         priceDzd: 'Price (DZD)',
-        categoryField: 'Category',
-        subCategoryField: 'Sub-category',
+        categoryField: 'Main Category',
+        subCategoryField: 'Sub-category (From Available)',
         typeField: 'Product Type',
-        imgUrlField: 'Image URL or Upload File',
+        imgUrlField: 'Main Image URL',
         extraImgField: 'Second Gallery Image URL (Optional)',
         accessField: 'Download Link / Credentials (Digital)',
         saveProduct: 'Save Product',
+        addMainCatTitle: 'Add New Main Category',
+        addSubCatTitle: 'Add Sub-category to Main Category',
+        catNameAr: 'Category Name (AR)',
+        catNameEn: 'Category Name (EN)',
+        catSubAr: 'Short Description (AR)',
+        catSubEn: 'Short Description (EN)',
+        catImgUrl: 'Category Image URL',
+        saveMainCatBtn: 'Add Main Category to Store',
+        targetMainCat: 'Select Main Category',
+        subCatNameAr: 'Sub-category Name (AR)',
+        subCatNameEn: 'Sub-category Name (EN)',
+        saveSubCatBtn: 'Add Sub-category',
         confirmPayment: 'Confirm payment',
         deleteBtn: 'Delete',
         editBtn: 'Edit'
       }
     };
 
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
+        !SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+        !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
+      );
+    }
+
+    function sbHeaders(extra = {}) {
+      return {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    function mapProductFromDb(row) {
+      return {
+        id: row.id,
+        nameAr: row.name_ar || '',
+        nameEn: row.name_en || '',
+        noteAr: row.note_ar || '',
+        noteEn: row.note_en || '',
+        price: Number(row.price) || 1000,
+        category: row.category || 'accessories',
+        subCategory: row.sub_category || '',
+        type: row.product_type === 'digital' ? 'digital' : 'physical',
+        gallery: Array.isArray(row.gallery) && row.gallery.length ? row.gallery : [DEFAULT_CATEGORIES[0].img],
+        accessInfo: row.access_info || ''
+      };
+    }
+
+    function mapProductToDb(p) {
+      return {
+        id: p.id,
+        name_ar: p.nameAr,
+        name_en: p.nameEn,
+        note_ar: p.noteAr || '',
+        note_en: p.noteEn || '',
+        price: Number(p.price) || 1000,
+        category: p.category,
+        sub_category: p.subCategory || '',
+        product_type: p.type === 'digital' ? 'digital' : 'physical',
+        gallery: Array.isArray(p.gallery) ? p.gallery : [],
+        access_info: p.accessInfo || ''
+      };
+    }
+
+    function mapOrderFromDb(row) {
+      return {
+        id: row.id,
+        customerName: row.customer_name || '',
+        phone: row.phone || '',
+        wilayaAr: row.wilaya_ar || '',
+        wilayaEn: row.wilaya_en || '',
+        deliveryType: row.delivery_type || 'home',
+        paymentMethod: row.payment_method || 'cod',
+        status: row.status === 'paid' ? 'paid' : 'pending',
+        subtotal: Number(row.subtotal) || 0,
+        shipping: Number(row.shipping) || 0,
+        total: Number(row.total) || 0,
+        hasDigital: Boolean(row.has_digital),
+        items: Array.isArray(row.items) ? row.items : [],
+        createdAt: row.created_label || ''
+      };
+    }
+
+    function mapOrderToDb(o) {
+      return {
+        id: o.id,
+        customer_name: o.customerName,
+        phone: o.phone,
+        wilaya_ar: o.wilayaAr,
+        wilaya_en: o.wilayaEn,
+        delivery_type: o.deliveryType,
+        payment_method: o.paymentMethod,
+        status: o.status,
+        subtotal: Number(o.subtotal) || 0,
+        shipping: Number(o.shipping) || 0,
+        total: Number(o.total) || 0,
+        has_digital: Boolean(o.hasDigital),
+        items: Array.isArray(o.items) ? o.items : [],
+        created_label: o.createdAt || new Date().toLocaleString()
+      };
+    }
+
+    async function sbFetchProducts() {
+      if (!isSupabaseConfigured()) return null;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&order=created_at.asc`, {
+        headers: sbHeaders()
+      });
+      if (!res.ok) throw new Error('Failed to fetch products');
+      const rows = await res.json();
+      if (rows.length === 0) {
+        await fetch(`${SUPABASE_URL}/rest/v1/products`, {
+          method: 'POST',
+          headers: sbHeaders({ Prefer: 'return=minimal' }),
+          body: JSON.stringify(SEED_PRODUCTS.map(mapProductToDb))
+        });
+        return SEED_PRODUCTS.slice();
+      }
+      return rows.map(mapProductFromDb);
+    }
+
+    async function sbUpsertProduct(product) {
+      if (!isSupabaseConfigured()) return;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/products?on_conflict=id`, {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify(mapProductToDb(product))
+      });
+      if (!res.ok) throw new Error('Failed to save product');
+    }
+
+    async function sbDeleteProduct(productId) {
+      if (!isSupabaseConfigured()) return;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/products?id=eq.${encodeURIComponent(productId)}`, {
+        method: 'DELETE',
+        headers: sbHeaders({ Prefer: 'return=minimal' })
+      });
+      if (!res.ok) throw new Error('Failed to delete product');
+    }
+
+    async function sbFetchOrders() {
+      if (!isSupabaseConfigured()) return null;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`, {
+        headers: sbHeaders()
+      });
+      if (!res.ok) throw new Error('Failed to fetch orders');
+      const rows = await res.json();
+      return rows.map(mapOrderFromDb);
+    }
+
+    async function sbInsertOrder(order) {
+      if (!isSupabaseConfigured()) return;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+        method: 'POST',
+        headers: sbHeaders({ Prefer: 'return=minimal' }),
+        body: JSON.stringify(mapOrderToDb(order))
+      });
+      if (!res.ok) throw new Error('Failed to insert order');
+    }
+
+    async function sbConfirmOrderPayment(orderId) {
+      if (!isSupabaseConfigured()) return;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}`, {
+        method: 'PATCH',
+        headers: sbHeaders({ Prefer: 'return=minimal' }),
+        body: JSON.stringify({ status: 'paid' })
+      });
+      if (!res.ok) throw new Error('Failed to update order status');
+    }
+
     let state = {
       lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'ar',
       theme: localStorage.getItem(STORAGE_KEYS.THEME) || 'light',
+      categories: loadJSON(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES),
       products: loadJSON(STORAGE_KEYS.PRODUCTS, SEED_PRODUCTS),
       orders: loadJSON(STORAGE_KEYS.ORDERS, []),
       cart: loadJSON(STORAGE_KEYS.CART, []),
       adminAuth: localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true',
       adminUnlocked: false,
+      adminActiveTab: 'products',
       secretClicks: 0,
       selectedCategory: 'all',
       selectedSubCategory: 'all',
@@ -1542,6 +1737,15 @@
 
     function formatDZD(num) {
       return `${Number(num).toLocaleString('en-US')} ${t('dzd')}`;
+    }
+
+    function slugifyId(text, prefix = 'cat') {
+      const clean = String(text || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return clean ? `${prefix}-${clean}-${Date.now().toString().slice(-3)}` : `${prefix}-${Date.now()}`;
     }
 
     function applyLangAndTheme() {
@@ -1576,14 +1780,15 @@
 
     function renderCategoryTiles() {
       const container = document.getElementById('categoryTiles');
-      container.innerHTML = CATEGORIES.map(cat => {
+      container.innerHTML = state.categories.map(cat => {
         const isActive = state.selectedCategory === cat.id;
+        const imgSrc = cat.img || DEFAULT_CATEGORIES[0].img;
         return `
           <button type="button" class="cat-tile ${isActive ? 'active' : ''}" data-cat-tile="${cat.id}">
-            <img src="${cat.img}" alt="${state.lang === 'ar' ? cat.ar : cat.en}" />
+            <img src="${imgSrc}" alt="${state.lang === 'ar' ? cat.ar : cat.en}" />
             <div class="cat-tile-content">
               <span class="cat-tile-title">${state.lang === 'ar' ? cat.ar : cat.en}</span>
-              <span class="cat-tile-sub">${state.lang === 'ar' ? cat.subAr : cat.subEn}</span>
+              <span class="cat-tile-sub">${state.lang === 'ar' ? (cat.subAr || '') : (cat.subEn || '')}</span>
             </div>
           </button>
         `;
@@ -1604,7 +1809,7 @@
       const subChips = document.getElementById('subCategoryChips');
 
       const allChipHtml = `<button type="button" class="chip ${state.selectedCategory === 'all' ? 'active' : ''}" data-chip-cat="all">${t('all')}</button>`;
-      const itemsHtml = CATEGORIES.map(cat => `
+      const itemsHtml = state.categories.map(cat => `
         <button type="button" class="chip ${state.selectedCategory === cat.id ? 'active' : ''}" data-chip-cat="${cat.id}">
           ${state.lang === 'ar' ? cat.ar : cat.en}
         </button>
@@ -1619,8 +1824,8 @@
         });
       });
 
-      const activeCatObj = CATEGORIES.find(c => c.id === state.selectedCategory);
-      if (activeCatObj && activeCatObj.subs.length > 0) {
+      const activeCatObj = state.categories.find(c => c.id === state.selectedCategory);
+      if (activeCatObj && Array.isArray(activeCatObj.subs) && activeCatObj.subs.length > 0) {
         subChips.style.display = 'flex';
         subChips.innerHTML = `
           <button type="button" class="chip sub-chip ${state.selectedSubCategory === 'all' ? 'active' : ''}" data-chip-sub="all">${t('allSub')}</button>
@@ -1644,12 +1849,12 @@
     }
 
     function getCategoryLabel(catId, subId) {
-      const cat = CATEGORIES.find(c => c.id === catId);
-      if (!cat) return '';
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return catId || '';
       const base = state.lang === 'ar' ? cat.ar : cat.en;
       if (!subId) return base;
-      const sub = cat.subs.find(s => s.id === subId);
-      return sub ? `${base} • ${state.lang === 'ar' ? sub.ar : sub.en}` : base;
+      const sub = (cat.subs || []).find(s => s.id === subId);
+      return sub ? `${base} • ${state.lang === 'ar' ? sub.ar : sub.en}` : `${base} • ${subId}`;
     }
 
     function renderProducts() {
@@ -1673,7 +1878,7 @@
         const policyText = p.category === 'food'
           ? t('foodPolicy')
           : (p.type === 'digital' ? t('digitalPolicy') : '');
-        const mainImg = (p.gallery && p.gallery[0]) || CATEGORIES[0].img;
+        const mainImg = (p.gallery && p.gallery[0]) || DEFAULT_CATEGORIES[0].img;
         const galleryCount = (p.gallery && p.gallery.length) || 1;
 
         return `
@@ -1721,7 +1926,7 @@
       const product = state.products.find(p => p.id === productId);
       if (!product) return;
 
-      const images = (product.gallery && product.gallery.length) ? product.gallery : [CATEGORIES[0].img];
+      const images = (product.gallery && product.gallery.length) ? product.gallery : [DEFAULT_CATEGORIES[0].img];
       const title = state.lang === 'ar' ? product.nameAr : product.nameEn;
       const note = state.lang === 'ar' ? product.noteAr : product.noteEn;
       const policyText = product.category === 'food'
@@ -1833,7 +2038,7 @@
       checkoutBtn.disabled = false;
       listEl.innerHTML = items.map(({ product, qty, lineTotal }) => {
         const title = state.lang === 'ar' ? product.nameAr : product.nameEn;
-        const img = (product.gallery && product.gallery[0]) || CATEGORIES[0].img;
+        const img = (product.gallery && product.gallery[0]) || DEFAULT_CATEGORIES[0].img;
         return `
           <div class="cart-item">
             <img src="${img}" alt="${title}" />
@@ -1919,7 +2124,6 @@
             <select id="coWilaya">
               ${WILAYAS.map(w => `<option value="${w.code}">${w.code} - ${state.lang === 'ar' ? w.ar : w.en}</option>`).join('')}
             </select>
-            <span class="error-msg" id="errCoWilaya"></span>
           </div>
           <div class="field">
             <label for="coDelivery">${t('deliveryType')}</label>
@@ -2019,7 +2223,7 @@
         reader.readAsDataURL(file);
       });
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         document.getElementById('errCoName').textContent = '';
         document.getElementById('errCoPhone').textContent = '';
@@ -2077,6 +2281,11 @@
 
         state.orders.unshift(orderObj);
         saveJSON(STORAGE_KEYS.ORDERS, state.orders);
+        try {
+          await sbInsertOrder(orderObj);
+        } catch (err) {
+          console.error(err);
+        }
 
         state.cart = [];
         saveJSON(STORAGE_KEYS.CART, state.cart);
@@ -2162,7 +2371,17 @@
       });
     }
 
-    function openTrackModal(prefillQuery = '') {
+    async function openTrackModal(prefillQuery = '') {
+      try {
+        const remoteOrders = await sbFetchOrders();
+        if (Array.isArray(remoteOrders)) {
+          state.orders = remoteOrders;
+          saveJSON(STORAGE_KEYS.ORDERS, state.orders);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
       const renderList = (query = '') => {
         const cleanQ = query.trim().toLowerCase();
         const matches = state.orders.filter(o =>
@@ -2218,7 +2437,7 @@
       openModal('trackModalBackdrop');
     }
 
-    function openAdminModal() {
+    async function openAdminModal() {
       const body = document.getElementById('adminModalBody');
       if (!state.adminAuth) {
         body.innerHTML = `
@@ -2254,7 +2473,21 @@
         return;
       }
 
-      const editingProd = state.products.find(p => p.id === state.editingProductId) || null;
+      try {
+        const [remoteProds, remoteOrders] = await Promise.all([sbFetchProducts(), sbFetchOrders()]);
+        if (Array.isArray(remoteProds)) {
+          state.products = remoteProds;
+          saveJSON(STORAGE_KEYS.PRODUCTS, state.products);
+          renderAllCatalog();
+        }
+        if (Array.isArray(remoteOrders)) {
+          state.orders = remoteOrders;
+          saveJSON(STORAGE_KEYS.ORDERS, state.orders);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
       const paidCount = state.orders.filter(o => o.status === 'paid').length;
       const totalRevenue = state.orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
 
@@ -2280,8 +2513,9 @@
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-primary" id="tabAddProd">${t('addProductTab')}</button>
-            <button type="button" class="btn" id="tabOrders">${t('ordersTab')} (${state.orders.length})</button>
+            <button type="button" class="btn ${state.adminActiveTab === 'products' ? 'btn-primary' : ''}" id="tabAddProd">${t('addProductTab')}</button>
+            <button type="button" class="btn ${state.adminActiveTab === 'categories' ? 'btn-primary' : ''}" id="tabCategories">${t('categoriesTab')}</button>
+            <button type="button" class="btn ${state.adminActiveTab === 'orders' ? 'btn-primary' : ''}" id="tabOrders">${t('ordersTab')} (${state.orders.length})</button>
           </div>
           <button type="button" class="btn" id="logoutAdminBtn">${t('logoutBtn')}</button>
         </div>
@@ -2295,7 +2529,24 @@
         openAdminModal();
       });
 
+      const renderSubSelectOptions = (catId, selectedSub) => {
+        const catObj = state.categories.find(c => c.id === catId) || state.categories[0];
+        const subs = (catObj && Array.isArray(catObj.subs)) ? catObj.subs : [];
+        const baseOpt = `<option value="" ${!selectedSub ? 'selected' : ''}>${t('noSub')}</option>`;
+        const listOpts = subs.map(s => `
+          <option value="${s.id}" ${selectedSub === s.id ? 'selected' : ''}>
+            ${state.lang === 'ar' ? s.ar : s.en}
+          </option>
+        `).join('');
+        return baseOpt + listOpts;
+      };
+
       const renderProductFormTab = () => {
+        state.adminActiveTab = 'products';
+        const editingProd = state.products.find(p => p.id === state.editingProductId) || null;
+        const initialCat = editingProd?.category || (state.categories[0]?.id || 'accessories');
+        const initialSub = editingProd?.subCategory || '';
+
         const tabEl = document.getElementById('adminTabContent');
         tabEl.innerHTML = `
           <form id="productForm" class="form-grid" style="margin-bottom: 22px;">
@@ -2321,12 +2572,14 @@
             <div class="field">
               <label for="pfCat">${t('categoryField')}</label>
               <select id="pfCat">
-                ${CATEGORIES.map(c => `<option value="${c.id}" ${editingProd?.category === c.id ? 'selected' : ''}>${state.lang === 'ar' ? c.ar : c.en}</option>`).join('')}
+                ${state.categories.map(c => `<option value="${c.id}" ${initialCat === c.id ? 'selected' : ''}>${state.lang === 'ar' ? c.ar : c.en}</option>`).join('')}
               </select>
             </div>
             <div class="field">
               <label for="pfSub">${t('subCategoryField')}</label>
-              <input type="text" id="pfSub" placeholder="accounts / digital-products / cakes / pastry / savory" value="${editingProd?.subCategory || ''}" />
+              <select id="pfSub">
+                ${renderSubSelectOptions(initialCat, initialSub)}
+              </select>
             </div>
             <div class="field">
               <label for="pfNoteAr">${t('noteAr')}</label>
@@ -2338,7 +2591,7 @@
             </div>
             <div class="field">
               <label for="pfImg1">${t('imgUrlField')}</label>
-              <input type="text" id="pfImg1" value="${editingProd?.gallery?.[0] || CATEGORIES[0].img}" />
+              <input type="text" id="pfImg1" value="${editingProd?.gallery?.[0] || DEFAULT_CATEGORIES[0].img}" />
             </div>
             <div class="field">
               <label for="pfImg2">${t('extraImgField')}</label>
@@ -2356,7 +2609,7 @@
           <h3 style="margin: 0 0 10px; font-size: 16px;">${t('productsTab')} (${state.products.length})</h3>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             ${state.products.map(p => {
-              const oneThumb = (p.gallery && p.gallery[0]) || CATEGORIES[0].img;
+              const oneThumb = (p.gallery && p.gallery[0]) || DEFAULT_CATEGORIES[0].img;
               const pName = state.lang === 'ar' ? p.nameAr : p.nameEn;
               return `
                 <div class="admin-prod-row">
@@ -2364,7 +2617,7 @@
                     <img src="${oneThumb}" alt="${pName}" class="admin-prod-thumb" />
                     <div>
                       <div style="font-weight: 800; font-size: 14px;">${pName}</div>
-                      <div style="font-size: 12px; color: var(--muted);">${formatDZD(p.price)} • ${p.type === 'digital' ? t('digital') : t('physical')}</div>
+                      <div style="font-size: 12px; color: var(--muted);">${formatDZD(p.price)} • ${getCategoryLabel(p.category, p.subCategory)}</div>
                     </div>
                   </div>
                   <div style="display: flex; gap: 6px;">
@@ -2377,9 +2630,13 @@
           </div>
         `;
 
-        document.getElementById('productForm').addEventListener('submit', (e) => {
+        document.getElementById('pfCat').addEventListener('change', (e) => {
+          document.getElementById('pfSub').innerHTML = renderSubSelectOptions(e.target.value, '');
+        });
+
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const img1 = document.getElementById('pfImg1').value.trim() || CATEGORIES[0].img;
+          const img1 = document.getElementById('pfImg1').value.trim() || DEFAULT_CATEGORIES[0].img;
           const img2 = document.getElementById('pfImg2').value.trim();
           const gallery = img2 ? [img1, img2] : [img1];
 
@@ -2390,7 +2647,7 @@
             price: Number(document.getElementById('pfPrice').value) || 1000,
             type: document.getElementById('pfType').value,
             category: document.getElementById('pfCat').value,
-            subCategory: document.getElementById('pfSub').value.trim(),
+            subCategory: document.getElementById('pfSub').value,
             noteAr: document.getElementById('pfNoteAr').value.trim() || 'منتج مختار من متجر فيقنس.',
             noteEn: document.getElementById('pfNoteEn').value.trim() || 'Selected item from Vignis Stor.',
             gallery,
@@ -2405,6 +2662,11 @@
           }
 
           saveJSON(STORAGE_KEYS.PRODUCTS, state.products);
+          try {
+            await sbUpsertProduct(payload);
+          } catch (err) {
+            console.error(err);
+          }
           renderAllCatalog();
           openAdminModal();
         });
@@ -2412,22 +2674,161 @@
         tabEl.querySelectorAll('[data-edit-prod]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.editingProductId = btn.getAttribute('data-edit-prod');
+            state.adminActiveTab = 'products';
             openAdminModal();
           });
         });
 
         tabEl.querySelectorAll('[data-del-prod]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-del-prod');
             state.products = state.products.filter(item => item.id !== id);
             saveJSON(STORAGE_KEYS.PRODUCTS, state.products);
+            try {
+              await sbDeleteProduct(id);
+            } catch (err) {
+              console.error(err);
+            }
             renderAllCatalog();
             openAdminModal();
           });
         });
       };
 
+      const renderCategoriesTab = () => {
+        state.adminActiveTab = 'categories';
+        const tabEl = document.getElementById('adminTabContent');
+        tabEl.innerHTML = `
+          <div class="form-grid" style="margin-bottom: 20px;">
+            <form id="newMainCatForm" class="payment-box" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+              <h3 style="margin: 0; font-size: 15px;">${t('addMainCatTitle')}</h3>
+              <div class="field">
+                <label for="mcAr">${t('catNameAr')} *</label>
+                <input type="text" id="mcAr" required />
+              </div>
+              <div class="field">
+                <label for="mcEn">${t('catNameEn')} *</label>
+                <input type="text" id="mcEn" required />
+              </div>
+              <div class="field">
+                <label for="mcSubAr">${t('catSubAr')}</label>
+                <input type="text" id="mcSubAr" />
+              </div>
+              <div class="field">
+                <label for="mcSubEn">${t('catSubEn')}</label>
+                <input type="text" id="mcSubEn" />
+              </div>
+              <div class="field">
+                <label for="mcImg">${t('catImgUrl')}</label>
+                <input type="text" id="mcImg" value="${DEFAULT_CATEGORIES[0].img}" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="justify-content: center;">${t('saveMainCatBtn')}</button>
+            </form>
+
+            <form id="newSubCatForm" class="payment-box" style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+              <h3 style="margin: 0; font-size: 15px;">${t('addSubCatTitle')}</h3>
+              <div class="field">
+                <label for="scParent">${t('targetMainCat')}</label>
+                <select id="scParent">
+                  ${state.categories.map(c => `<option value="${c.id}">${state.lang === 'ar' ? c.ar : c.en}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label for="scAr">${t('subCatNameAr')} *</label>
+                <input type="text" id="scAr" required />
+              </div>
+              <div class="field">
+                <label for="scEn">${t('subCatNameEn')} *</label>
+                <input type="text" id="scEn" required />
+              </div>
+              <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: auto;">${t('saveSubCatBtn')}</button>
+            </form>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${state.categories.map(cat => `
+              <div class="admin-prod-row">
+                <div class="admin-prod-left" style="flex-wrap: wrap;">
+                  <img src="${cat.img || DEFAULT_CATEGORIES[0].img}" alt="${cat.ar}" class="admin-prod-thumb" />
+                  <div>
+                    <div style="font-weight: 800; font-size: 14px;">${state.lang === 'ar' ? cat.ar : cat.en}</div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;">
+                      ${(cat.subs || []).map(sub => `
+                        <span class="sub-pill-tag">
+                          <span>${state.lang === 'ar' ? sub.ar : sub.en}</span>
+                          <button type="button" data-del-sub-cat="${cat.id}" data-del-sub-id="${sub.id}" title="${t('deleteBtn')}">×</button>
+                        </span>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('newMainCatForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const arVal = document.getElementById('mcAr').value.trim();
+          const enVal = document.getElementById('mcEn').value.trim();
+          if (!arVal || !enVal) return;
+
+          const newCat = {
+            id: slugifyId(enVal || arVal, 'cat'),
+            ar: arVal,
+            en: enVal,
+            subAr: document.getElementById('mcSubAr').value.trim() || arVal,
+            subEn: document.getElementById('mcSubEn').value.trim() || enVal,
+            img: document.getElementById('mcImg').value.trim() || DEFAULT_CATEGORIES[0].img,
+            subs: []
+          };
+
+          state.categories.push(newCat);
+          saveJSON(STORAGE_KEYS.CATEGORIES, state.categories);
+          renderAllCatalog();
+          renderCategoriesTab();
+        });
+
+        document.getElementById('newSubCatForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const parentId = document.getElementById('scParent').value;
+          const arVal = document.getElementById('scAr').value.trim();
+          const enVal = document.getElementById('scEn').value.trim();
+          if (!parentId || !arVal || !enVal) return;
+
+          state.categories = state.categories.map(cat => {
+            if (cat.id !== parentId) return cat;
+            const subs = Array.isArray(cat.subs) ? cat.subs.slice() : [];
+            subs.push({
+              id: slugifyId(enVal || arVal, 'sub'),
+              ar: arVal,
+              en: enVal
+            });
+            return { ...cat, subs };
+          });
+
+          saveJSON(STORAGE_KEYS.CATEGORIES, state.categories);
+          renderAllCatalog();
+          renderCategoriesTab();
+        });
+
+        tabEl.querySelectorAll('[data-del-sub-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const catId = btn.getAttribute('data-del-sub-cat');
+            const subId = btn.getAttribute('data-del-sub-id');
+            state.categories = state.categories.map(cat => {
+              if (cat.id !== catId) return cat;
+              return { ...cat, subs: (cat.subs || []).filter(s => s.id !== subId) };
+            });
+            saveJSON(STORAGE_KEYS.CATEGORIES, state.categories);
+            renderAllCatalog();
+            renderCategoriesTab();
+          });
+        });
+      };
+
       const renderOrdersTab = () => {
+        state.adminActiveTab = 'orders';
         const tabEl = document.getElementById('adminTabContent');
         if (state.orders.length === 0) {
           tabEl.innerHTML = `<div class="empty-state">${t('noOrders')}</div>`;
@@ -2470,19 +2871,48 @@
         `;
 
         tabEl.querySelectorAll('[data-confirm-pay]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const oid = btn.getAttribute('data-confirm-pay');
             state.orders = state.orders.map(o => o.id === oid ? { ...o, status: 'paid' } : o);
             saveJSON(STORAGE_KEYS.ORDERS, state.orders);
+            try {
+              await sbConfirmOrderPayment(oid);
+            } catch (err) {
+              console.error(err);
+            }
             openAdminModal();
           });
         });
       };
 
-      document.getElementById('tabAddProd').addEventListener('click', renderProductFormTab);
-      document.getElementById('tabOrders').addEventListener('click', renderOrdersTab);
+      document.getElementById('tabAddProd').addEventListener('click', () => {
+        document.getElementById('tabAddProd').classList.add('btn-primary');
+        document.getElementById('tabCategories').classList.remove('btn-primary');
+        document.getElementById('tabOrders').classList.remove('btn-primary');
+        renderProductFormTab();
+      });
 
-      renderProductFormTab();
+      document.getElementById('tabCategories').addEventListener('click', () => {
+        document.getElementById('tabCategories').classList.add('btn-primary');
+        document.getElementById('tabAddProd').classList.remove('btn-primary');
+        document.getElementById('tabOrders').classList.remove('btn-primary');
+        renderCategoriesTab();
+      });
+
+      document.getElementById('tabOrders').addEventListener('click', () => {
+        document.getElementById('tabOrders').classList.add('btn-primary');
+        document.getElementById('tabAddProd').classList.remove('btn-primary');
+        document.getElementById('tabCategories').classList.remove('btn-primary');
+        renderOrdersTab();
+      });
+
+      if (state.adminActiveTab === 'categories') {
+        renderCategoriesTab();
+      } else if (state.adminActiveTab === 'orders') {
+        renderOrdersTab();
+      } else {
+        renderProductFormTab();
+      }
       openModal('adminModalBackdrop');
     }
 
@@ -2533,9 +2963,22 @@
     document.getElementById('trackOrderBtn').addEventListener('click', () => openTrackModal(''));
     document.getElementById('adminBtn').addEventListener('click', openAdminModal);
 
-    applyLangAndTheme();
-    renderAllCatalog();
-    updateCartUI();
+    (async function initApp() {
+      applyLangAndTheme();
+      renderAllCatalog();
+      updateCartUI();
+      try {
+        const remoteProds = await sbFetchProducts();
+        if (Array.isArray(remoteProds)) {
+          state.products = remoteProds;
+          saveJSON(STORAGE_KEYS.PRODUCTS, state.products);
+          renderAllCatalog();
+          updateCartUI();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    })();
   </script>
 </body>
 </html>
