@@ -475,10 +475,11 @@
       justify-content: space-between;
       gap: 8px;
       border-top: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .price-text {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--violet);
     }
@@ -1015,13 +1016,14 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_j2oQkPXx9tLOqABax59WcQ_NHohJ3JU';
 
     const STORAGE_KEYS = {
-      PRODUCTS: 'vignis_products_v10',
-      ORDERS: 'vignis_orders_v10',
-      CATEGORIES: 'vignis_categories_v10',
-      CART: 'vignis_cart_v10',
-      LANG: 'vignis_lang_v10',
-      THEME: 'vignis_theme_v10',
-      ADMIN_AUTH: 'vignis_admin_auth_v10'
+      PRODUCTS: 'vignis_products_v11',
+      ORDERS: 'vignis_orders_v11',
+      CATEGORIES: 'vignis_categories_v11',
+      CART: 'vignis_cart_v11',
+      LANG: 'vignis_lang_v11',
+      THEME: 'vignis_theme_v11',
+      ADMIN_AUTH: 'vignis_admin_auth_v11',
+      MIN_QTYS: 'vignis_min_qtys_v11'
     };
 
     const WILAYAS = [
@@ -1158,6 +1160,7 @@
         noteAr: 'جلد متين بتقسيم عملي للبطاقات والأوراق النقدية.',
         noteEn: 'Durable leather build with smart card and cash slots.',
         price: 3400,
+        minQty: 1,
         category: 'accessories',
         subCategory: '',
         type: 'physical',
@@ -1174,6 +1177,7 @@
         noteAr: 'تصميم خفيف ومناسب للاستخدام اليومي والتنقل.',
         noteEn: 'Lightweight design built for daily commutes and errands.',
         price: 5200,
+        minQty: 1,
         category: 'accessories',
         subCategory: '',
         type: 'physical',
@@ -1190,6 +1194,7 @@
         noteAr: 'لمسة كلاسيكية متناسقة للإطلالات الرسمية واليومية.',
         noteEn: 'Balanced classic accents for everyday and smart wear.',
         price: 4100,
+        minQty: 1,
         category: 'accessories',
         subCategory: '',
         type: 'physical',
@@ -1206,6 +1211,7 @@
         noteAr: 'دروس تطبيقية لبناء الحملات وتحليل النتائج للمشاريع.',
         noteEn: 'Practical lessons for campaign strategy and performance tracking.',
         price: 4500,
+        minQty: 1,
         category: 'courses',
         subCategory: '',
         type: 'digital',
@@ -1222,6 +1228,7 @@
         noteAr: 'شرح عملي لتنظيم الصفحات، السلة، وتجربة الشراء.',
         noteEn: 'Hands-on guide to catalog layout, cart flow, and checkout UX.',
         price: 5500,
+        minQty: 1,
         category: 'courses',
         subCategory: '',
         type: 'digital',
@@ -1238,6 +1245,7 @@
         noteAr: 'حساب جاهز للعمل على القوالب والعروض والملفات المشتركة.',
         noteEn: 'Ready-to-use workspace account for templates and team assets.',
         price: 2900,
+        minQty: 1,
         category: 'ecommerce',
         subCategory: 'accounts',
         type: 'digital',
@@ -1254,6 +1262,7 @@
         noteAr: 'وصول منظم للموارد الدراسية وأدوات تنظيم المشاريع.',
         noteEn: 'Structured access to study materials and project planning tools.',
         price: 3800,
+        minQty: 1,
         category: 'ecommerce',
         subCategory: 'accounts',
         type: 'digital',
@@ -1270,6 +1279,7 @@
         noteAr: 'ملفات قابلة للتعديل لتسريع إطلاق العروض والمنتجات.',
         noteEn: 'Editable layout templates to speed up product launches.',
         price: 2400,
+        minQty: 1,
         category: 'ecommerce',
         subCategory: 'digital-products',
         type: 'digital',
@@ -1286,6 +1296,7 @@
         noteAr: 'دليل عملي يغطي التسعير، الشحن، وبناء الثقة مع الزبائن.',
         noteEn: 'Practical guide covering pricing, shipping, and buyer trust.',
         price: 1600,
+        minQty: 1,
         category: 'ecommerce',
         subCategory: 'digital-products',
         type: 'digital',
@@ -1302,6 +1313,7 @@
         noteAr: 'حساب لعبة مضمون مع بيانات دخول كاملة للتسليم بعد التأكيد.',
         noteEn: 'Verified gaming account with full login credentials after confirmation.',
         price: 4900,
+        minQty: 1,
         category: 'gaming',
         subCategory: 'accounts',
         type: 'digital',
@@ -1318,6 +1330,7 @@
         noteAr: 'مفتاح تفعيل رقمي يُسلّم فور تأكيد الدفع.',
         noteEn: 'Digital activation code delivered upon payment confirmation.',
         price: 2700,
+        minQty: 1,
         category: 'gaming',
         subCategory: 'activations',
         type: 'digital',
@@ -1334,6 +1347,7 @@
         noteAr: 'شحن سريع للرصيد أو العملات الرقمية للألعاب بعد تأكيد الطلب.',
         noteEn: 'Fast in-game credits or currency top-up after order confirmation.',
         price: 2200,
+        minQty: 1,
         category: 'gaming',
         subCategory: 'top-up',
         type: 'digital',
@@ -1350,6 +1364,7 @@
         noteAr: 'تحضير طازج بقوام متوازن مناسب للمناسبات والسهرات.',
         noteEn: 'Freshly prepared layered chocolate cake for gatherings.',
         price: 4200,
+        minQty: 1,
         category: 'food',
         subCategory: 'cakes',
         type: 'physical',
@@ -1366,6 +1381,7 @@
         noteAr: 'طبقات إسفنجية ناعمة مع كريمة خفيفة ولمسة فاكهية.',
         noteEn: 'Soft sponge layers with light cream and fresh fruit finish.',
         price: 3900,
+        minQty: 1,
         category: 'food',
         subCategory: 'cakes',
         type: 'physical',
@@ -1382,6 +1398,7 @@
         noteAr: 'علبة متنوعة من قطع الحلويات الفاخرة للضيافة.',
         noteEn: 'Curated assortment of fine patisserie pieces for hosting.',
         price: 3600,
+        minQty: 1,
         category: 'food',
         subCategory: 'pastry',
         type: 'physical',
@@ -1398,6 +1415,7 @@
         noteAr: 'مختارات متنوعة تحافظ على قوامها ونكهتها عند التقديم.',
         noteEn: 'Balanced pastry selection crafted for family tables.',
         price: 3100,
+        minQty: 1,
         category: 'food',
         subCategory: 'pastry',
         type: 'physical',
@@ -1414,6 +1432,7 @@
         noteAr: 'تشكيلة مملحات مخبوزة بعناية مناسبة للاجتماعات والمناسبات.',
         noteEn: 'Oven-baked savory bites suited for meetings and events.',
         price: 3500,
+        minQty: 1,
         category: 'food',
         subCategory: 'savory',
         type: 'physical',
@@ -1430,6 +1449,7 @@
         noteAr: 'إعداد حسب الطلب بتشكيلة غنية وسهلة التقديم.',
         noteEn: 'Made-to-order savory platter with varied fillings.',
         price: 4400,
+        minQty: 1,
         category: 'food',
         subCategory: 'savory',
         type: 'physical',
@@ -1462,6 +1482,8 @@
         foodPolicy: 'يُحضّر خلال 24 ساعة، غير قابل للاسترجاع',
         digitalPolicy: 'يُسلّم بعد تأكيد الدفع',
         dzd: 'د.ج',
+        unitLabel: 'حبة',
+        minQtyBadge: 'أقل كمية',
         emptyProducts: 'لا توجد منتجات مطابقة للتصفية الحالية.',
         drawerTitle: 'سلة التسوق',
         emptyCart: 'سلتك فارغة حالياً.',
@@ -1524,7 +1546,8 @@
         nameEn: 'الاسم بالإنجليزية',
         noteAr: 'وصف مختصر بالعربية',
         noteEn: 'وصف مختصر بالإنجليزية',
-        priceDzd: 'السعر (د.ج)',
+        priceDzd: 'سعر الحبة (د.ج)',
+        minQtyField: 'أقل كمية للطلب (1 للحبة، أو مثل 20)',
         categoryField: 'الفئة الرئيسية',
         subCategoryField: 'الفئة الفرعية (من الفئات المتاحة)',
         typeField: 'نوع المنتج',
@@ -1571,6 +1594,8 @@
         foodPolicy: 'Made within 24 hours, non-refundable',
         digitalPolicy: 'Delivered after payment is confirmed',
         dzd: 'DZD',
+        unitLabel: 'unit',
+        minQtyBadge: 'Min qty',
         emptyProducts: 'No products match the selected filters.',
         drawerTitle: 'Shopping Cart',
         emptyCart: 'Your cart is currently empty.',
@@ -1633,7 +1658,8 @@
         nameEn: 'English Name',
         noteAr: 'Arabic Short Note',
         noteEn: 'English Short Note',
-        priceDzd: 'Price (DZD)',
+        priceDzd: 'Unit Price (DZD)',
+        minQtyField: 'Minimum Order Qty (1 for single, or e.g. 20)',
         categoryField: 'Main Category',
         subCategoryField: 'Sub-category (From Available)',
         typeField: 'Product Type',
@@ -1711,14 +1737,40 @@
       };
     }
 
+    function getMinQtyMap() {
+      return loadJSON(STORAGE_KEYS.MIN_QTYS, {});
+    }
+
+    function setProductMinQty(productId, minQty) {
+      const map = getMinQtyMap();
+      const safeMin = Math.max(1, Number(minQty) || 1);
+      map[productId] = safeMin;
+      saveJSON(STORAGE_KEYS.MIN_QTYS, map);
+      return safeMin;
+    }
+
+    function resolveProductMinQty(productOrId, fallbackMin = 1) {
+      const id = typeof productOrId === 'string' ? productOrId : productOrId?.id;
+      const map = getMinQtyMap();
+      if (id && map[id]) {
+        return Math.max(1, Number(map[id]) || 1);
+      }
+      if (typeof productOrId === 'object' && productOrId?.minQty) {
+        return Math.max(1, Number(productOrId.minQty) || 1);
+      }
+      return Math.max(1, Number(fallbackMin) || 1);
+    }
+
     function mapProductFromDb(row) {
+      const minQty = resolveProductMinQty(row.id, 1);
       return {
         id: row.id,
         nameAr: row.name_ar || '',
         nameEn: row.name_en || '',
         noteAr: row.note_ar || '',
         noteEn: row.note_en || '',
-        price: Number(row.price) || 1000,
+        price: Number(row.price) || 1,
+        minQty,
         category: row.category || 'accessories',
         subCategory: row.sub_category || '',
         type: row.product_type === 'digital' ? 'digital' : 'physical',
@@ -1728,13 +1780,14 @@
     }
 
     function mapProductToDb(p) {
+      const safePrice = Number(p.price);
       return {
         id: p.id,
         name_ar: p.nameAr,
         name_en: p.nameEn,
         note_ar: p.noteAr || '',
         note_en: p.noteEn || '',
-        price: Number(p.price) || 1000,
+        price: Number.isFinite(safePrice) && safePrice > 0 ? safePrice : 1,
         category: p.category,
         sub_category: p.subCategory || '',
         product_type: p.type === 'digital' ? 'digital' : 'physical',
@@ -1927,7 +1980,18 @@
     }
 
     function formatDZD(num) {
-      return `${Number(num).toLocaleString('en-US')} ${t('dzd')}`;
+      const val = Number(num) || 0;
+      const formatted = Number.isInteger(val) ? val.toLocaleString('en-US') : val.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return `${formatted} ${t('dzd')}`;
+    }
+
+    function formatPriceWithMinQty(product) {
+      const minQty = resolveProductMinQty(product, 1);
+      const unitPrice = Number(product.price) || 0;
+      if (minQty > 1) {
+        return `${formatDZD(unitPrice)} / ${t('unitLabel')} • ${t('minQtyBadge')} ${minQty} (${formatDZD(unitPrice * minQty)})`;
+      }
+      return formatDZD(unitPrice);
     }
 
     function slugifyId(text, prefix = 'cat') {
@@ -2088,7 +2152,7 @@
               </div>
             </div>
             <div class="product-footer">
-              <span class="price-text">${formatDZD(p.price)}</span>
+              <span class="price-text">${formatPriceWithMinQty(p)}</span>
               <div class="card-actions">
                 <button type="button" class="btn" data-open-product="${p.id}">${t('quickView')}</button>
                 <button type="button" class="btn btn-primary" data-add-cart="${p.id}">${t('addToCart')}</button>
@@ -2138,7 +2202,7 @@
           <p style="margin: 4px 0 0; color: var(--muted);">${note}</p>
           ${policyText ? `<div class="policy-tag">${policyText}</div>` : ''}
           <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; gap: 10px;">
-            <strong class="price-text" style="font-size: 20px;">${formatDZD(product.price)}</strong>
+            <strong class="price-text" style="font-size: 18px;">${formatPriceWithMinQty(product)}</strong>
             <button type="button" class="btn btn-primary" id="modalAddCartBtn">${t('addToCart')}</button>
           </div>
         </div>
@@ -2163,11 +2227,13 @@
     }
 
     function addToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      const minQty = resolveProductMinQty(prod, 1);
       const existing = state.cart.find(item => item.productId === productId);
       if (existing) {
-        existing.qty += 1;
+        existing.qty += minQty;
       } else {
-        state.cart.push({ productId, qty: 1 });
+        state.cart.push({ productId, qty: minQty });
       }
       saveJSON(STORAGE_KEYS.CART, state.cart);
       updateCartUI();
@@ -2176,9 +2242,14 @@
     function changeQty(productId, delta) {
       const idx = state.cart.findIndex(item => item.productId === productId);
       if (idx === -1) return;
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) {
+      const prod = state.products.find(p => p.id === productId);
+      const minQty = resolveProductMinQty(prod, 1);
+      const step = delta > 0 ? minQty : -minQty;
+      const nextQty = state.cart[idx].qty + step;
+      if (nextQty < minQty) {
         state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].qty = nextQty;
       }
       saveJSON(STORAGE_KEYS.CART, state.cart);
       updateCartUI();
@@ -2193,11 +2264,13 @@
       for (const entry of state.cart) {
         const prod = state.products.find(p => p.id === entry.productId);
         if (!prod) continue;
-        const lineTotal = prod.price * entry.qty;
+        const minQty = resolveProductMinQty(prod, 1);
+        const effectiveQty = Math.max(Number(entry.qty) || minQty, minQty);
+        const lineTotal = (Number(prod.price) || 0) * effectiveQty;
         subtotal += lineTotal;
         if (prod.type === 'physical') hasPhysical = true;
         if (prod.type === 'digital') hasDigital = true;
-        items.push({ product: prod, qty: entry.qty, lineTotal });
+        items.push({ product: { ...prod, minQty }, qty: effectiveQty, lineTotal });
       }
 
       return { items, subtotal, hasPhysical, hasDigital };
@@ -2230,12 +2303,13 @@
       listEl.innerHTML = items.map(({ product, qty, lineTotal }) => {
         const title = state.lang === 'ar' ? product.nameAr : product.nameEn;
         const img = (product.gallery && product.gallery[0]) || DEFAULT_CATEGORIES[0].img;
+        const minInfo = product.minQty > 1 ? ` • ${t('minQtyBadge')} ${product.minQty}` : '';
         return `
           <div class="cart-item">
             <img src="${img}" alt="${title}" />
             <div style="flex: 1;">
               <div style="font-weight: 800; font-size: 14px;">${title}</div>
-              <div style="font-size: 12px; color: var(--muted);">${formatDZD(lineTotal)}</div>
+              <div style="font-size: 12px; color: var(--muted);">${formatDZD(product.price)} / ${t('unitLabel')}${minInfo} • <strong>${formatDZD(lineTotal)}</strong></div>
             </div>
             <div class="qty-box">
               <button type="button" class="qty-btn" data-qty-minus="${product.id}">-</button>
@@ -2464,6 +2538,7 @@
             nameAr: i.product.nameAr,
             nameEn: i.product.nameEn,
             qty: i.qty,
+            unitPrice: i.product.price,
             type: i.product.type,
             accessInfo: i.product.accessInfo || ''
           })),
@@ -2789,6 +2864,7 @@
       const renderProductFormTab = () => {
         state.adminActiveTab = 'products';
         const editingProd = state.products.find(p => p.id === state.editingProductId) || null;
+        const initialMinQty = editingProd ? resolveProductMinQty(editingProd, 1) : 1;
         const initialCat = editingProd?.category || (state.categories[0]?.id || 'accessories');
         const initialSub = editingProd?.subCategory || '';
         const img1Val = editingProd?.gallery?.[0] || '';
@@ -2807,7 +2883,11 @@
             </div>
             <div class="field">
               <label for="pfPrice">${t('priceDzd')} *</label>
-              <input type="number" id="pfPrice" min="100" value="${editingProd ? editingProd.price : ''}" required />
+              <input type="number" id="pfPrice" min="1" step="any" value="${editingProd ? editingProd.price : ''}" required />
+            </div>
+            <div class="field">
+              <label for="pfMinQty">${t('minQtyField')}</label>
+              <input type="number" id="pfMinQty" min="1" step="1" value="${initialMinQty}" />
             </div>
             <div class="field">
               <label for="pfType">${t('typeField')}</label>
@@ -2889,7 +2969,7 @@
                     <img src="${oneThumb}" alt="${pName}" class="admin-prod-thumb" />
                     <div>
                       <div style="font-weight: 800; font-size: 14px;">${pName}</div>
-                      <div style="font-size: 12px; color: var(--muted);">${formatDZD(p.price)} • ${getCategoryLabel(p.category, p.subCategory)}</div>
+                      <div style="font-size: 12px; color: var(--muted);">${formatPriceWithMinQty(p)} • ${getCategoryLabel(p.category, p.subCategory)}</div>
                     </div>
                   </div>
                   <div style="display: flex; gap: 6px;">
@@ -2914,12 +2994,16 @@
           const img1 = document.getElementById('pfImg1').value.trim() || DEFAULT_CATEGORIES[0].img;
           const img2 = document.getElementById('pfImg2').value.trim();
           const gallery = img2 ? [img1, img2] : [img1];
+          const prodId = editingProd ? editingProd.id : `p-${Date.now()}`;
+          const minQtyVal = setProductMinQty(prodId, document.getElementById('pfMinQty').value);
+          const rawPrice = Number(document.getElementById('pfPrice').value);
 
           const payload = {
-            id: editingProd ? editingProd.id : `p-${Date.now()}`,
+            id: prodId,
             nameAr: document.getElementById('pfNameAr').value.trim(),
             nameEn: document.getElementById('pfNameEn').value.trim(),
-            price: Number(document.getElementById('pfPrice').value) || 1000,
+            price: Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : 1,
+            minQty: minQtyVal,
             type: document.getElementById('pfType').value,
             category: document.getElementById('pfCat').value,
             subCategory: document.getElementById('pfSub').value,
@@ -2944,6 +3028,7 @@
             alert(err.message);
           }
           renderAllCatalog();
+          updateCartUI();
           openAdminModal();
         });
 
@@ -2967,6 +3052,7 @@
               alert(err.message);
             }
             renderAllCatalog();
+            updateCartUI();
             openAdminModal();
           });
         });
@@ -3259,5 +3345,3 @@
       }
     })();
   </script>
-</body>
-</html>
