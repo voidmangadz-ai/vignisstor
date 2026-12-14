@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vignis Stor | دار فيغنيس للتجارة الراقية</title>
+  <!-- Google Fonts: Tajawal (Arabic) & Bricolage Grotesque (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            violetBrand: '#6C3BFF',
+            pinkBrand: '#FF6B9A',
+            goldBrand: '#FFC857',
+            inkBrand: '#1B1033',
+            lightBg: '#FBF8FF',
+            darkBg: '#0F091D',
+            darkCard: '#171029',
+          },
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            english: ['"Bricolage Grotesque"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html[lang="ar"] body {
+      font-family: 'Tajawal', sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(108, 59, 255, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(108, 59, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-lightBg text-inkBrand dark:bg-darkBg dark:text-white transition-colors duration-300 min-h-screen flex flex-col selection:bg-violetBrand selection:text-white antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none" style="inset-inline-end: 0;"></div>
+
+  <!-- EDITORIAL TOP ANNOUNCEMENT BAR -->
+  <div class="bg-inkBrand text-white/90 text-[11px] sm:text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <span id="top-bar-left" class="font-medium tracking-wide">توصيل مؤمّن إلى 58 ولاية جزائرية عبر ZR Express • تسليم رقمي فوري</span>
+      <span id="top-bar-right" class="hidden sm:inline text-goldBrand font-semibold tracking-wider uppercase">Vignis Maison — Algeria</span>
+    </div>
+  </div>
+
+  <!-- SLEEK STICKY HEADER -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-lightBg/90 dark:bg-darkBg/90 border-b border-inkBrand/10 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Monogram & Wordmark -->
+      <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3.5 group focus:outline-none focus-visible:ring-1 focus-visible:ring-violetBrand rounded-lg py-1">
+        <div class="w-10 h-10 rounded-lg bg-inkBrand dark:bg-white text-white dark:text-inkBrand border border-violetBrand/40 flex items-center justify-center font-bold text-xl tracking-tighter group-hover:bg-violetBrand group-hover:text-white transition-colors">
+          V
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-inkBrand dark:text-white uppercase">
+            Vignis Stor
+          </span>
+          <span id="header-tagline" class="text-[11px] font-medium text-inkBrand/55 dark:text-white/55 tracking-wider">
+            الدار الجزائرية للتجارة المنتقاة
+          </span>
+        </div>
+      </a>
+
+      <!-- Minimal Editorial Navigation Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-inkBrand/75 dark:text-white/75">
+        <button onclick="selectCategoryFromHero('accessories')" id="nav-link-acc" class="hover:text-violetBrand dark:hover:text-goldBrand transition">الإكسسوارات</button>
+        <button onclick="selectCategoryFromHero('courses')" id="nav-link-crs" class="hover:text-violetBrand dark:hover:text-goldBrand transition">الأكاديمية والدورات</button>
+        <button onclick="selectCategoryFromHero('ecommerce')" id="nav-link-eco" class="hover:text-violetBrand dark:hover:text-goldBrand transition">الحلول الرقمية</button>
+        <button onclick="selectCategoryFromHero('food')" id="nav-link-food" class="hover:text-violetBrand dark:hover:text-goldBrand transition">الحلويات الفاخرة</button>
+      </nav>
+
+      <!-- Header Utility Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Track Order -->
+        <button onclick="openTrackModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border border-inkBrand/15 dark:border-white/15 hover:border-violetBrand dark:hover:border-goldBrand text-inkBrand dark:text-white transition focus:outline-none">
+          <svg class="w-3.5 h-3.5 text-violetBrand dark:text-goldBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          <span id="nav-track-text" class="hidden sm:inline">تتبع الطلب</span>
+        </button>
+
+        <!-- Admin Portal -->
+        <button onclick="openAdminModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border border-inkBrand/15 dark:border-white/15 hover:border-violetBrand dark:hover:border-goldBrand text-inkBrand dark:text-white transition focus:outline-none">
+          <svg class="w-3.5 h-3.5 text-inkBrand/70 dark:text-white/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="nav-admin-text" class="hidden sm:inline">الإدارة</span>
+        </button>
+
+        <!-- Language Toggle -->
+        <button onclick="toggleLanguage()" class="px-3 py-2 rounded-lg text-xs font-extrabold border border-inkBrand/15 dark:border-white/15 hover:bg-inkBrand hover:text-white dark:hover:bg-white dark:hover:text-inkBrand transition focus:outline-none">
+          <span id="lang-toggle-label">EN</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-inkBrand/15 dark:border-white/15 hover:border-violetBrand transition focus:outline-none" aria-label="Toggle Theme">
+          <svg class="w-4 h-4 hidden dark:block text-goldBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden text-inkBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCartDrawer(true)" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-violetBrand hover:bg-violetBrand/90 text-white font-bold text-xs transition focus:outline-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="nav-cart-text" class="hidden sm:inline">الحقيبة</span>
+          <span id="cart-badge" class="px-1.5 py-0.5 rounded bg-white text-inkBrand text-[11px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+    <!-- EDITORIAL HERO BANNER (SPLIT REALISTIC PHOTOGRAPHY) -->
+    <section class="border-b border-inkBrand/10 dark:border-white/10 bg-white dark:bg-darkCard">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left/Start Editorial Typography -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded border border-violetBrand/30 bg-violetBrand/5 text-violetBrand dark:text-goldBrand text-xs font-bold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-violetBrand dark:bg-goldBrand"></span>
+              <span id="hero-eyebrow">تشكيلة 2026 المنتقاة • الجزائر</span>
+            </div>
+
+            <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.15] tracking-tight text-inkBrand dark:text-white">
+              الفخامة العصرية والحلول الرقمية في تجربة تسوق متكاملة
+            </h1>
+
+            <p id="hero-subtitle" class="text-base sm:text-lg text-inkBrand/70 dark:text-white/70 leading-relaxed max-w-xl">
+              من الإكسسوارات الكلاسيكية الفاخرة والحلويات المحضّرة بعناية خلال 24 ساعة، إلى الدورات التدريبية المتخصصة والمنتجات الرقمية ذات التسليم الفوري.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <button onclick="document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' })" id="hero-cta-primary" class="px-7 py-3.5 rounded-lg bg-violetBrand hover:bg-violetBrand/90 text-white font-bold text-sm tracking-wide transition">
+                استكشف التشكيلة
+              </button>
+              <button onclick="selectCategoryFromHero('food')" id="hero-cta-secondary" class="px-7 py-3.5 rounded-lg border border-inkBrand/20 dark:border-white/20 hover:border-inkBrand dark:hover:border-white font-bold text-sm transition">
+                قسم الحلويات الفاخرة
+              </button>
+            </div>
+
+            <!-- Subtle Key Guarantees -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-inkBrand/10 dark:border-white/10">
+              <div>
+                <p id="stat-1-val" class="text-lg sm:text-xl font-extrabold text-inkBrand dark:text-white">58 ولاية</p>
+                <p id="stat-1-lbl" class="text-xs text-inkBrand/60 dark:text-white/60">شحن سريع ومؤمّن</p>
+              </div>
+              <div>
+                <p id="stat-2-val" class="text-lg sm:text-xl font-extrabold text-inkBrand dark:text-white">24 ساعة</p>
+                <p id="stat-2-lbl" class="text-xs text-inkBrand/60 dark:text-white/60">تحضير طازج للحلويات</p>
+              </div>
+              <div>
+                <p id="stat-3-val" class="text-lg sm:text-xl font-extrabold text-inkBrand dark:text-white">تسليم فوري</p>
+                <p id="stat-3-lbl" class="text-xs text-inkBrand/60 dark:text-white/60">للمنتجات والدورات الرقمية</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right/End Editorial Studio Photography Grid -->
+          <div class="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4">
+            <div class="col-span-7 relative rounded-xl overflow-hidden border border-inkBrand/10 dark:border-white/10 aspect-[4/5] bg-inkBrand/5">
+              <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85" alt="Luxury Timepiece & Accessories" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-inkBrand/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 start-4 end-4 text-white">
+                <span class="text-[10px] uppercase tracking-widest text-goldBrand font-bold">Vignis Curated</span>
+                <p id="hero-img1-caption" class="text-sm font-bold mt-0.5">إكسسوارات وساعات كلاسيكية</p>
+              </div>
+            </div>
+
+            <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
+              <div class="relative rounded-xl overflow-hidden border border-inkBrand/10 dark:border-white/10 flex-1 bg-inkBrand/5">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=85" alt="Artisanal Patisserie" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-inkBrand/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 start-3 end-3 text-white">
+                  <p id="hero-img2-caption" class="text-xs font-bold">باتيسري وحلويات طازجة</p>
+                </div>
+              </div>
+
+              <div class="relative rounded-xl overflow-hidden border border-inkBrand/10 dark:border-white/10 flex-1 bg-inkBrand/5">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85" alt="Digital Academy & Assets" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-inkBrand/75 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 start-3 end-3 text-white">
+                  <p id="hero-img3-caption" class="text-xs font-bold">أكاديمية وحلول رقمية</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ARCHITECTURAL CATEGORY PHOTOGRAPHY CARDS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+        <div>
+          <span id="cat-section-eyebrow" class="text-xs font-bold uppercase tracking-widest text-violetBrand dark:text-goldBrand">الأقسام الرئيسية</span>
+          <h2 id="cat-section-title" class="text-2xl sm:text-3xl font-extrabold mt-1">تسوّق حسب الفئة</h2>
+        </div>
+        <p id="cat-section-sub" class="text-xs sm:text-sm text-inkBrand/60 dark:text-white/60">اختر الفئة لاستعراض المنتجات والتصنيفات الفرعية</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Category 1: Accessories -->
+        <button onclick="selectCategoryFromHero('accessories')" class="group relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[4/5] text-start border border-inkBrand/10 dark:border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-violetBrand">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85" alt="Accessories" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1B1033]/90 via-[#1B1033]/35 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldBrand">01 • Physical</span>
+            <h3 id="tile-acc-title" class="text-xl font-extrabold mt-1">الإكسسوارات</h3>
+            <p id="tile-acc-desc" class="text-white/80 text-xs mt-1 leading-relaxed">ساعات، حقائب جلدية وإكسسوارات عصرية منتقاة</p>
+          </div>
+        </button>
+
+        <!-- Category 2: Courses -->
+        <button onclick="selectCategoryFromHero('courses')" class="group relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[4/5] text-start border border-inkBrand/10 dark:border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-violetBrand">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Courses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1B1033]/90 via-[#1B1033]/35 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldBrand">02 • Digital</span>
+            <h3 id="tile-crs-title" class="text-xl font-extrabold mt-1">الدورات التدريبية</h3>
+            <p id="tile-crs-desc" class="text-white/80 text-xs mt-1 leading-relaxed">برامج تدريبية احترافية في البرمجة والتصميم والأعمال</p>
+          </div>
+        </button>
+
+        <!-- Category 3: E-commerce -->
+        <button onclick="selectCategoryFromHero('ecommerce')" class="group relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[4/5] text-start border border-inkBrand/10 dark:border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-violetBrand">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=85" alt="E-commerce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1B1033]/90 via-[#1B1033]/35 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldBrand">03 • Digital</span>
+            <h3 id="tile-eco-title" class="text-xl font-extrabold mt-1">التجارة الإلكترونية</h3>
+            <p id="tile-eco-desc" class="text-white/80 text-xs mt-1 leading-relaxed">حسابات رقمية موثقة، كتب إلكترونية وقوالب جاهزة</p>
+          </div>
+        </button>
+
+        <!-- Category 4: Food & Patisserie -->
+        <button onclick="selectCategoryFromHero('food')" class="group relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[4/5] text-start border border-inkBrand/10 dark:border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-violetBrand">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85" alt="Food and Patisserie" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1B1033]/90 via-[#1B1033]/35 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldBrand">04 • Freshly Made</span>
+            <h3 id="tile-food-title" class="text-xl font-extrabold mt-1">المأكولات والحلويات</h3>
+            <p id="tile-food-desc" class="text-white/80 text-xs mt-1 leading-relaxed">كيك فاخر، حلويات تقليدية وعصرية ومملحات راقية</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
+      <!-- Crisp Editorial Filter & Search Bar -->
+      <div class="bg-white dark:bg-darkCard rounded-xl p-4 sm:p-5 border border-inkBrand/10 dark:border-white/10 mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Category Chips -->
+          <div id="category-chips" class="flex flex-wrap items-center gap-2"></div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-72">
+            <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="ابحث في التشكيلة..." class="w-full ps-9 pe-4 py-2 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 dark:border-white/15 text-xs sm:text-sm font-medium focus:outline-none focus:border-violetBrand" />
+            <svg class="w-4 h-4 text-inkBrand/45 dark:text-white/45 absolute top-1/2 -translate-y-1/2 start-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          </div>
+        </div>
+
+        <!-- Sub-category Chips -->
+        <div id="subcategory-wrapper" class="hidden mt-4 pt-3.5 border-t border-inkBrand/10 dark:border-white/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="subcat-label" class="text-xs font-bold text-inkBrand/55 dark:text-white/55 me-2">التصنيف الفرعي:</span>
+            <div id="subcategory-chips" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Header -->
+      <div class="flex items-center justify-between mb-6 pb-3 border-b border-inkBrand/10 dark:border-white/10">
+        <h2 id="catalog-heading" class="text-xl sm:text-2xl font-extrabold">جميع المنتجات</h2>
+        <span id="results-count" class="text-xs font-bold px-3 py-1 rounded border border-inkBrand/15 dark:border-white/15 text-inkBrand/75 dark:text-white/75">15 منتج</span>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-darkCard rounded-xl border border-inkBrand/10 dark:border-white/10">
+        <h3 id="empty-title" class="text-lg font-extrabold mb-1">لا توجد منتجات مطابقة</h3>
+        <p id="empty-desc" class="text-xs sm:text-sm text-inkBrand/60 dark:text-white/60 mb-5">يرجى تعديل خيارات التصفية أو مسح كلمة البحث</p>
+        <button onclick="resetFilters()" id="empty-reset-btn" class="px-5 py-2.5 rounded-lg bg-violetBrand text-white font-bold text-xs hover:opacity-90 transition">عرض جميع المنتجات</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-inkBrand/10 dark:border-white/10 bg-white dark:bg-darkCard py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded bg-inkBrand dark:bg-white text-white dark:text-inkBrand flex items-center justify-center font-bold text-sm">V</div>
+        <span class="font-extrabold text-sm uppercase tracking-wider">Vignis Stor</span>
+      </div>
+      <p id="footer-text" class="text-xs sm:text-sm font-semibold text-inkBrand/75 dark:text-white/75 text-center">
+        Vignis Stor, graduation project, 2026
+      </p>
+      <div class="flex items-center gap-3 text-xs font-semibold text-inkBrand/55 dark:text-white/55">
+        <span>Algeria • 58 Wilayas</span>
+        <span>|</span>
+        <span>ZR Express &amp; Chargily</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QUICK VIEW PRODUCT MODAL -->
+  <div id="quickview-modal" class="fixed inset-0 bg-inkBrand/65 backdrop-blur-sm z-50 hidden p-4 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white dark:bg-darkCard w-full max-w-3xl rounded-xl border border-inkBrand/15 dark:border-white/15 shadow-2xl overflow-hidden my-8">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="relative aspect-square md:aspect-auto bg-lightBg dark:bg-darkBg">
+          <img id="qv-image" src="" alt="" class="w-full h-full object-cover" />
+          <span id="qv-badge" class="absolute top-3 start-3 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider"></span>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span id="qv-category" class="text-[11px] font-bold uppercase tracking-widest text-violetBrand dark:text-goldBrand"></span>
+              <button onclick="closeQuickView()" class="p-1.5 rounded-lg border border-inkBrand/10 dark:border-white/10 hover:bg-inkBrand/5 dark:hover:bg-white/10">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <h3 id="qv-title" class="text-xl sm:text-2xl font-extrabold mt-2 leading-snug"></h3>
+            <p id="qv-price" class="text-2xl font-extrabold text-violetBrand dark:text-goldBrand mt-3"></p>
+            <p id="qv-desc" class="text-xs sm:text-sm text-inkBrand/75 dark:text-white/75 leading-relaxed mt-4"></p>
+            <div id="qv-notice" class="mt-4 p-3 rounded-lg text-xs font-bold"></div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-inkBrand/10 dark:border-white/10 flex gap-3">
+            <button id="qv-add-btn" class="flex-1 py-3 rounded-lg bg-violetBrand hover:bg-violetBrand/90 text-white font-bold text-sm transition"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-IN CART DRAWER -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-inkBrand/55 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 bottom-0 end-0 w-full max-w-md bg-white dark:bg-darkCard z-50 shadow-2xl border-s border-inkBrand/10 dark:border-white/10 transform translate-x-full rtl:-translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-inkBrand/10 dark:border-white/10 flex items-center justify-between">
+      <div>
+        <h3 id="cart-drawer-title" class="text-lg font-extrabold">حقيبة التسوق</h3>
+        <p id="cart-drawer-sub" class="text-xs text-inkBrand/55 dark:text-white/55">مراجعة المنتجات المختارة</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-lg border border-inkBrand/10 dark:border-white/10 hover:bg-inkBrand/5 dark:hover:bg-white/10 transition" aria-label="Close cart">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+    <div id="cart-footer" class="p-5 border-t border-inkBrand/10 dark:border-white/10 bg-lightBg dark:bg-darkBg space-y-3">
+      <div class="flex justify-between text-sm font-bold">
+        <span id="cart-subtotal-label" class="text-inkBrand/70 dark:text-white/70">المجموع الفرعي:</span>
+        <span id="cart-subtotal-val">0 د.ج</span>
+      </div>
+      <div class="flex justify-between text-xs font-semibold text-violetBrand dark:text-goldBrand">
+        <span id="cart-shipping-note-label">تكلفة التوصيل:</span>
+        <span id="cart-shipping-note-val">تُحسب عند اختيار الولاية</span>
+      </div>
+      <button onclick="openCheckoutModal()" id="cart-checkout-btn" class="w-full py-3.5 rounded-lg bg-violetBrand hover:bg-violetBrand/90 text-white font-bold text-sm tracking-wide transition">
+        المتابعة لإتمام الطلب
+      </button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 bg-inkBrand/65 backdrop-blur-sm z-50 hidden overflow-y-auto p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-darkCard w-full max-w-2xl rounded-xl shadow-2xl border border-inkBrand/15 dark:border-white/15 overflow-hidden my-8">
+      <div class="p-5 sm:p-6 bg-inkBrand text-white flex items-center justify-between border-b border-white/10">
+        <div>
+          <h3 id="checkout-title" class="text-lg sm:text-xl font-extrabold">إتمام الطلب والدفع</h3>
+          <p id="checkout-subtitle" class="text-xs text-white/70 mt-0.5">أدخل معلومات التوصيل واختر وسيلة الدفع المناسبة</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-5 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div id="checkout-cart-type-banner" class="p-3.5 rounded-lg text-xs font-bold border"></div>
+
+        <!-- Customer Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label id="lbl-fullname" class="block text-xs font-bold mb-1.5">الاسم الكامل *</label>
+            <input type="text" id="chk-name" required placeholder="مثال: أمين بن علي" class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 dark:border-white/15 text-sm font-medium focus:outline-none focus:border-violetBrand" />
+            <p id="err-name" class="text-xs text-pinkBrand font-bold mt-1 hidden"></p>
+          </div>
+          <div>
+            <label id="lbl-phone" class="block text-xs font-bold mb-1.5">رقم الهاتف الجزائري *</label>
+            <input type="tel" id="chk-phone" required placeholder="0550123456" dir="ltr" class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 dark:border-white/15 text-sm font-medium focus:outline-none focus:border-violetBrand" />
+            <p id="err-phone" class="text-xs text-pinkBrand font-bold mt-1 hidden"></p>
+          </div>
+        </div>
+
+        <!-- Wilaya & Delivery Type (Physical items only) -->
+        <div id="physical-shipping-fields" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label id="lbl-wilaya" class="block text-xs font-bold mb-1.5">الولاية (58 ولاية) *</label>
+              <select id="chk-wilaya" onchange="recalculateCheckoutTotals()" class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 dark:border-white/15 text-sm font-semibold focus:outline-none focus:border-violetBrand"></select>
+            </div>
+            <div>
+              <label id="lbl-delivery-type" class="block text-xs font-bold mb-1.5">طريقة التوصيل *</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="deliveryType" value="home" checked onchange="recalculateCheckoutTotals()" class="peer sr-only" />
+                  <div class="p-2.5 rounded-lg border border-inkBrand/15 dark:border-white/15 peer-checked:border-violetBrand peer-checked:bg-violetBrand/10 text-center transition">
+                    <div id="del-home-lbl" class="text-xs font-bold">توصيل للمنزل</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="deliveryType" value="desk" onchange="recalculateCheckoutTotals()" class="peer sr-only" />
+                  <div class="p-2.5 rounded-lg border border-inkBrand/15 dark:border-white/15 peer-checked:border-violetBrand peer-checked:bg-violetBrand/10 text-center transition">
+                    <div id="del-desk-lbl" class="text-xs font-bold">مكتب ZR Express</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div id="zone-badge-info" class="text-xs font-bold text-violetBrand dark:text-goldBrand bg-violetBrand/10 px-3.5 py-2 rounded-lg inline-block"></div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div>
+          <label id="lbl-payment" class="block text-xs font-bold mb-2">وسيلة الدفع *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- 1. Cash on Delivery -->
+            <label id="cod-option-wrapper" class="cursor-pointer relative">
+              <input type="radio" name="paymentMethod" id="pay-cod" value="cod" onchange="handlePaymentMethodChange()" class="peer sr-only" />
+              <div class="h-full p-3.5 rounded-lg border border-inkBrand/15 dark:border-white/15 peer-checked:border-violetBrand peer-checked:bg-violetBrand/10 peer-disabled:opacity-40 peer-disabled:cursor-not-allowed transition">
+                <div id="pay-cod-title" class="text-xs font-extrabold">الدفع عند الاستلام</div>
+                <div id="pay-cod-sub" class="text-[11px] text-inkBrand/60 dark:text-white/60 mt-1">للمنتجات الملموسة فقط</div>
+              </div>
+            </label>
+
+            <!-- 2. CCP / BaridiMob -->
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" id="pay-baridi" value="baridimob" onchange="handlePaymentMethodChange()" class="peer sr-only" />
+              <div class="h-full p-3.5 rounded-lg border border-inkBrand/15 dark:border-white/15 peer-checked:border-violetBrand peer-checked:bg-violetBrand/10 transition">
+                <div id="pay-baridi-title" class="text-xs font-extrabold">بريدي موب / CCP</div>
+                <div id="pay-baridi-sub" class="text-[11px] text-inkBrand/60 dark:text-white/60 mt-1">تحويل بنكي مع إرفاق الوصل</div>
+              </div>
+            </label>
+
+            <!-- 3. Chargily Pay (Edahabia / CIB) -->
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" id="pay-chargily" value="chargily" onchange="handlePaymentMethodChange()" class="peer sr-only" />
+              <div class="h-full p-3.5 rounded-lg border border-inkBrand/15 dark:border-white/15 peer-checked:border-violetBrand peer-checked:bg-violetBrand/10 transition">
+                <div id="pay-chargily-title" class="text-xs font-extrabold">البطاقة الذهبية / CIB</div>
+                <div id="pay-chargily-sub" class="text-[11px] text-inkBrand/60 dark:text-white/60 mt-1">عبر بوابة Chargily Pay</div>
+              </div>
+            </label>
+          </div>
+          <p id="cod-disabled-msg" class="hidden text-xs font-bold text-pinkBrand mt-2"></p>
+        </div>
+
+        <!-- BaridiMob Details Box -->
+        <div id="baridimob-box" class="hidden p-4 rounded-lg bg-goldBrand/10 border border-goldBrand/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p id="baridi-inst" class="text-xs font-bold text-inkBrand dark:text-goldBrand">يرجى تحويل المبلغ الإجمالي إلى حساب RIP التالي:</p>
+              <p class="font-mono text-sm font-extrabold tracking-wider mt-1 select-all" dir="ltr">00799999002481920455</p>
+              <p class="text-[11px] font-semibold opacity-75">CCP: 24819204 Clé 55 — Vignis Stor Algeria</p>
+            </div>
+            <button type="button" onclick="copyRIP()" id="copy-rip-btn" class="px-3 py-1.5 rounded bg-inkBrand text-white text-xs font-bold hover:opacity-90 transition">نسخ RIP</button>
+          </div>
+          <div>
+            <label id="lbl-receipt" class="block text-xs font-bold mb-1.5">صورة وصل التحويل (BaridiMob / CCP) *</label>
+            <input type="file" id="chk-receipt" accept="image/*" onchange="handleReceiptUpload(event)" class="block w-full text-xs file:me-3 file:py-2 file:px-4 file:rounded file:border-0 file:text-xs file:font-bold file:bg-violetBrand file:text-white hover:file:opacity-90 cursor-pointer" />
+            <img id="receipt-preview" class="hidden mt-2.5 h-24 rounded-lg object-cover border border-inkBrand/20" alt="Receipt Preview" />
+            <p id="err-receipt" class="text-xs text-pinkBrand font-bold mt-1 hidden"></p>
+          </div>
+        </div>
+
+        <!-- Chargily Pay Info Box -->
+        <div id="chargily-box" class="hidden p-4 rounded-lg bg-violetBrand/10 border border-violetBrand/25 flex items-center justify-between gap-3">
+          <div>
+            <p id="chargily-inst-title" class="text-xs font-extrabold text-violetBrand dark:text-goldBrand">بوابة الدفع الإلكتروني Chargily Pay (وضع تجريبي)</p>
+            <p id="chargily-inst-sub" class="text-xs text-inkBrand/75 dark:text-white/75 mt-0.5">ستفتح واجهة الدفع الآمنة بالبطاقة الذهبية أو CIB عند تأكيد الطلب.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-inkBrand text-goldBrand text-[10px] font-extrabold tracking-wider shrink-0">SANDBOX</span>
+        </div>
+
+        <!-- Order Summary Totals -->
+        <div class="p-4 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/10 dark:border-white/10 space-y-2">
+          <div class="flex justify-between text-xs sm:text-sm font-semibold">
+            <span id="sum-sub-lbl">المجموع الفرعي:</span>
+            <span id="sum-sub-val">0 د.ج</span>
+          </div>
+          <div class="flex justify-between text-xs sm:text-sm font-semibold">
+            <span id="sum-ship-lbl">تكلفة التوصيل:</span>
+            <span id="sum-ship-val">0 د.ج</span>
+          </div>
+          <div class="border-t border-inkBrand/10 dark:border-white/10 pt-2.5 flex justify-between text-base font-extrabold text-violetBrand dark:text-goldBrand">
+            <span id="sum-tot-lbl">الإجمالي المستحق:</span>
+            <span id="sum-tot-val">0 د.ج</span>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-order-btn" class="w-full py-3.5 rounded-lg bg-violetBrand hover:bg-violetBrand/90 text-white font-bold text-sm tracking-wide transition">
+          تأكيد الطلب الآن
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHARGILY PAY SANDBOX GATEWAY MODAL -->
+  <div id="chargily-gateway-modal" class="fixed inset-0 bg-inkBrand/80 backdrop-blur-md z-50 hidden p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-darkCard w-full max-w-md rounded-xl shadow-2xl border border-inkBrand/20 overflow-hidden">
+      <div class="p-5 bg-inkBrand text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-goldBrand"></span>
+          <span class="font-bold text-sm tracking-wide">Chargily Pay • Edahabia / CIB</span>
+        </div>
+        <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded font-bold tracking-wider">TEST MODE</span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="text-center pb-3 border-b border-inkBrand/10 dark:border-white/10">
+          <p id="cg-merchant" class="text-xs font-semibold text-inkBrand/60 dark:text-white/60">التاجر: Vignis Stor Algeria</p>
+          <p id="cg-amount" class="text-2xl font-extrabold text-violetBrand dark:text-goldBrand mt-1">0 د.ج</p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label id="cg-card-lbl" class="block text-xs font-bold mb-1">رقم البطاقة الذهبية / CIB</label>
+            <input type="text" value="6280 5400 1234 5678" readonly dir="ltr" class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 font-mono text-xs font-bold" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">EXP</label>
+              <input type="text" value="09/28" readonly dir="ltr" class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 font-mono text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">CVV2</label>
+              <input type="password" value="842" readonly dir="ltr" class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 font-mono text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="cancelChargilyPayment()" id="cg-cancel-btn" class="flex-1 py-2.5 rounded-lg border border-inkBrand/20 dark:border-white/20 font-bold text-xs hover:bg-inkBrand/5 transition">إلغاء العملية</button>
+          <button type="button" onclick="confirmChargilyPayment()" id="cg-pay-btn" class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">تأكيد الدفع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div id="confirmation-modal" class="fixed inset-0 bg-inkBrand/70 backdrop-blur-sm z-50 hidden p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-darkCard w-full max-w-lg rounded-xl p-6 sm:p-8 text-center shadow-2xl border border-inkBrand/15">
+      <div class="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 id="conf-title" class="text-xl sm:text-2xl font-extrabold mb-2">تم استلام طلبك بنجاح</h3>
+      <p id="conf-desc" class="text-xs sm:text-sm text-inkBrand/70 dark:text-white/70 mb-5 leading-relaxed">احتفظ برقم الطلب لمتابعة حالة الشحن أو الوصول للمنتجات الرقمية فور تأكيد الدفع.</p>
+
+      <div class="p-4 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 mb-6">
+        <span id="conf-order-lbl" class="text-[11px] font-bold uppercase tracking-wider text-inkBrand/55 dark:text-white/55 block">رقم الطلب المرجعي</span>
+        <span id="conf-order-number" class="text-xl sm:text-2xl font-extrabold text-violetBrand dark:text-goldBrand tracking-wider font-mono select-all mt-1 block">VGN-2026-0000</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="openTrackWithOrder()" id="conf-track-btn" class="flex-1 py-3 rounded-lg bg-violetBrand text-white font-bold text-xs hover:opacity-95 transition">تتبع الطلب والملفات الرقمية</button>
+        <button onclick="closeConfirmationModal()" id="conf-close-btn" class="flex-1 py-3 rounded-lg border border-inkBrand/15 dark:border-white/15 font-bold text-xs hover:bg-inkBrand/5 transition">متابعة التسوق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACK ORDER / DIGITAL DOWNLOADS MODAL -->
+  <div id="track-modal" class="fixed inset-0 bg-inkBrand/65 backdrop-blur-sm z-50 hidden overflow-y-auto p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-darkCard w-full max-w-2xl rounded-xl shadow-2xl border border-inkBrand/15 overflow-hidden my-8">
+      <div class="p-5 border-b border-inkBrand/10 dark:border-white/10 flex items-center justify-between">
+        <h3 id="track-title" class="text-lg font-extrabold">تتبع الطلبات والمنتجات الرقمية</h3>
+        <button onclick="closeTrackModal()" class="p-1.5 rounded-lg border border-inkBrand/10 dark:border-white/10 hover:bg-inkBrand/5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div class="flex gap-2">
+          <input type="text" id="track-search-input" placeholder="أدخل رقم الطلب مثل: VGN-2026-..." class="flex-1 px-4 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 text-xs sm:text-sm font-semibold focus:outline-none focus:border-violetBrand" />
+          <button onclick="searchOrderByNumber()" id="track-search-btn" class="px-5 py-2.5 rounded-lg bg-violetBrand text-white font-bold text-xs hover:opacity-90 transition">بحث</button>
+        </div>
+
+        <div id="track-orders-list" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="admin-modal" class="fixed inset-0 bg-inkBrand/75 backdrop-blur-md z-50 hidden overflow-y-auto p-4 flex items-center justify-center">
+    <div class="bg-white dark:bg-darkCard w-full max-w-5xl rounded-xl shadow-2xl border border-inkBrand/20 overflow-hidden my-6">
+      <div class="p-5 bg-inkBrand text-white flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-white text-inkBrand flex items-center justify-center font-extrabold text-base">V</div>
+          <div>
+            <h3 id="admin-header-title" class="text-base sm:text-lg font-extrabold">لوحة تحكم الإدارة — Vignis Stor</h3>
+            <p id="admin-header-sub" class="text-xs text-white/65">إدارة الكتالوج، الطلبات وتأكيد المدفوعات الرقمية</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" onclick="adminLogout()" class="hidden px-3 py-1.5 rounded bg-pinkBrand/20 text-pinkBrand hover:bg-pinkBrand hover:text-white text-xs font-bold transition">تسجيل الخروج</button>
+          <button onclick="closeAdminModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Login View -->
+      <div id="admin-login-view" class="p-8 max-w-md mx-auto">
+        <div class="text-center mb-6">
+          <h4 id="admin-login-title" class="text-xl font-extrabold">بوابة المشرفين</h4>
+          <p id="admin-login-hint" class="text-xs text-inkBrand/65 dark:text-white/65 mt-1">بيانات التجربة: <span class="font-mono font-bold text-violetBrand dark:text-goldBrand">admin</span> / <span class="font-mono font-bold text-violetBrand dark:text-goldBrand">vignis2026</span></p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label id="admin-user-lbl" class="block text-xs font-bold mb-1">اسم المستخدم</label>
+            <input type="text" id="admin-user" value="admin" required class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 text-sm font-semibold" />
+          </div>
+          <div>
+            <label id="admin-pass-lbl" class="block text-xs font-bold mb-1">كلمة المرور</label>
+            <input type="password" id="admin-pass" value="vignis2026" required class="w-full px-3.5 py-2.5 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/15 text-sm font-semibold" />
+          </div>
+          <p id="admin-login-err" class="hidden text-xs font-bold text-pinkBrand"></p>
+          <button type="submit" id="admin-login-submit" class="w-full py-3 rounded-lg bg-violetBrand text-white font-bold text-sm">تسجيل الدخول</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden p-5 sm:p-6 max-h-[80vh] overflow-y-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-inkBrand/10 dark:border-white/10 pb-4">
+          <div class="flex gap-2">
+            <button onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-violetBrand text-white transition">المنتجات (15)</button>
+            <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-lightBg dark:bg-darkBg transition">الطلبات (0)</button>
+          </div>
+          <button onclick="resetDemoDatabase()" id="reset-demo-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-pinkBrand/40 text-pinkBrand hover:bg-pinkBrand hover:text-white transition">استعادة الكتالوج الافتراضي</button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS MANAGEMENT -->
+        <div id="admin-tab-products" class="space-y-6">
+          <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="p-5 rounded-xl bg-lightBg dark:bg-darkBg border border-inkBrand/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="prod-form-heading" class="text-sm font-extrabold text-violetBrand dark:text-goldBrand">+ إضافة منتج جديد</h4>
+              <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs font-bold text-pinkBrand underline">إلغاء التعديل</button>
+            </div>
+            <input type="hidden" id="prod-edit-id" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">اسم المنتج (بالعربية) *</label>
+                <input type="text" id="p-name-ar" required class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Product Name (English) *</label>
+                <input type="text" id="p-name-en" required dir="ltr" class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">السعر (د.ج / DZD) *</label>
+                <input type="number" id="p-price" min="50" step="50" required class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-sm font-bold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">الفئة الرئيسية *</label>
+                <select id="p-cat" onchange="updateAdminSubcatOptions()" class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-sm font-semibold">
+                  <option value="accessories">Accessories / إكسسوارات</option>
+                  <option value="courses">Courses / دورات تدريبية</option>
+                  <option value="ecommerce">E-commerce / تجارة إلكترونية</option>
+                  <option value="food">Food / مأكولات وحلويات</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">التصنيف الفرعي</label>
+                <select id="p-subcat" class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-sm font-semibold"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">نوع المنتج *</label>
+                <select id="p-type" onchange="toggleAdminDigitalField()" class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-sm font-semibold">
+                  <option value="physical">Physical / منتج ملموس</option>
+                  <option value="digital">Digital / منتج رقمي</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">رابط الصورة الواقعية أو رفع ملف</label>
+                <div class="flex gap-2">
+                  <input type="text" id="p-img-url" placeholder="https://images.unsplash.com/..." dir="ltr" class="flex-1 px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-inkBrand/15 text-xs" />
+                  <label class="px-3 py-2 rounded-lg bg-violetBrand/15 text-violetBrand dark:text-goldBrand text-xs font-bold cursor-pointer hover:bg-violetBrand/25 transition shrink-0">
+                    <span>رفع صورة</span>
+                    <input type="file" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div id="admin-digital-secret-wrap" class="hidden">
+                <label class="block text-xs font-bold mb-1 text-pinkBrand">رابط التحميل أو بيانات الحساب الرقمي *</label>
+                <input type="text" id="p-digital-link" placeholder="https://... أو Email:Pass" dir="ltr" class="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-darkCard border border-pinkBrand/40 text-xs font-mono" />
+              </div>
+            </div>
+
+            <button type="submit" id="save-prod-btn" class="px-6 py-2.5 rounded-lg bg-violetBrand text-white font-bold text-xs hover:opacity-95 transition">حفظ المنتج</button>
+          </form>
+
+          <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- TAB 2: ORDERS MANAGEMENT -->
+        <div id="admin-tab-orders" class="hidden space-y-4">
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script>
+    /*************************************************************************
+     * 1. BILINGUAL DICTIONARY (ARABIC RTL & ENGLISH LTR - REFINED EDITORIAL)
+     *************************************************************************/
+    const I18N = {
+      ar: {
+        topBarLeft: 'توصيل مؤمّن إلى 58 ولاية جزائرية عبر ZR Express • تسليم رقمي فوري',
+        tagline: 'الدار الجزائرية للتجارة المنتقاة',
+        navAcc: 'الإكسسوارات',
+        navCrs: 'الأكاديمية والدورات',
+        navEco: 'الحلول الرقمية',
+        navFood: 'الحلويات الفاخرة',
+        trackOrder: 'تتبع الطلب',
+        admin: 'الإدارة',
+        langBtn: 'EN',
+        cart: 'الحقيبة',
+        heroEyebrow: 'تشكيلة 2026 المنتقاة • الجزائر',
+        heroTitle: 'الفخامة العصرية والحلول الرقمية في تجربة تسوق متكاملة',
+        heroSubtitle: 'من الإكسسوارات الكلاسيكية الفاخرة والحلويات المحضّرة بعناية خلال 24 ساعة، إلى الدورات التدريبية المتخصصة والمنتجات الرقمية ذات التسليم الفوري.',
+        heroCtaPrimary: 'استكشف التشكيلة',
+        heroCtaSecondary: 'قسم الحلويات الفاخرة',
+        stat1Val: '58 ولاية',
+        stat1Lbl: 'شحن سريع ومؤمّن',
+        stat2Val: '24 ساعة',
+        stat2Lbl: 'تحضير طازج للحلويات',
+        stat3Val: 'تسليم فوري',
+        stat3Lbl: 'للمنتجات والدورات الرقمية',
+        heroImg1Caption: 'إكسسوارات وساعات كلاسيكية',
+        heroImg2Caption: 'باتيسري وحلويات طازجة',
+        heroImg3Caption: 'أكاديمية وحلول رقمية',
+        catSectionEyebrow: 'الأقسام الرئيسية',
+        catSectionTitle: 'تسوّق حسب الفئة',
+        catSectionSub: 'اختر الفئة لاستعراض المنتجات والتصنيفات الفرعية',
+        tileAccTitle: 'الإكسسوارات',
+        tileAccDesc: 'ساعات، حقائب جلدية وإكسسوارات عصرية منتقاة',
+        tileCrsTitle: 'الدورات التدريبية',
+        tileCrsDesc: 'برامج تدريبية احترافية في البرمجة والتصميم والأعمال',
+        tileEcoTitle: 'التجارة الإلكترونية',
+        tileEcoDesc: 'حسابات رقمية موثقة، كتب إلكترونية وقوالب جاهزة',
+        tileFoodTitle: 'المأكولات والحلويات',
+        tileFoodDesc: 'كيك فاخر، حلويات تقليدية وعصرية ومملحات راقية',
+        searchPlaceholder: 'ابحث في التشكيلة...',
+        subcatLabel: 'التصنيف الفرعي:',
+        allProducts: 'جميع المنتجات',
+        productsCount: (n) => `${n} منتج`,
+        emptyTitle: 'لا توجد منتجات مطابقة',
+        emptyDesc: 'يرجى تعديل خيارات التصفية أو مسح كلمة البحث',
+        emptyReset: 'عرض جميع المنتجات',
+        footerText: 'Vignis Stor, graduation project, 2026',
+        badgePhysical: 'منتج ملموس',
+        badgeDigital: 'منتج رقمي',
+        foodNotice: 'يُحضر خلال 24 ساعة، غير قابل للاسترجاع',
+        digitalNotice: 'يُسلّم بعد تأكيد الدفع',
+        addToCart: 'أضف للحقيبة',
+        quickView: 'معاينة سريعة',
+        addedToast: 'تمت إضافة المنتج إلى حقيبتك',
+        cartTitle: 'حقيبة التسوق',
+        cartSub: 'مراجعة المنتجات المختارة',
+        cartEmpty: 'حقيبة التسوق فارغة',
+        cartEmptySub: 'تصفح التشكيلة وأضف ما يناسبك',
+        subtotal: 'المجموع الفرعي:',
+        shippingNoteLbl: 'تكلفة التوصيل:',
+        shippingNoteVal: 'تُحسب عند اختيار الولاية',
+        shippingFreeDigital: 'مجاني (طلب رقمي بالكامل)',
+        checkoutBtn: 'المتابعة لإتمام الطلب',
+        checkoutTitle: 'إتمام الطلب والدفع',
+        checkoutSubtitle: 'أدخل معلومات التوصيل واختر وسيلة الدفع المناسبة',
+        bannerDigitalOnly: 'حقيبتك تحتوي على منتجات رقمية فقط — لا توجد مصاريف شحن، ويتم التسليم فور تأكيد الدفع.',
+        bannerPhysical: 'حقيبتك تحتوي على منتجات ملموسة — التوصيل متوفر لجميع الولايات الـ 58 عبر ZR Express.',
+        fullNameLbl: 'الاسم الكامل *',
+        fullNamePh: 'مثال: أمين بن علي',
+        phoneLbl: 'رقم الهاتف الجزائري *',
+        wilayaLbl: 'الولاية (58 ولاية) *',
+        deliveryTypeLbl: 'طريقة التوصيل *',
+        delHome: 'توصيل للمنزل',
+        delDesk: 'مكتب ZR Express',
+        paymentLbl: 'وسيلة الدفع *',
+        payCodTitle: 'الدفع عند الاستلام',
+        payCodSub: 'للمنتجات الملموسة فقط',
+        payBaridiTitle: 'بريدي موب / CCP',
+        payBaridiSub: 'تحويل بنكي مع إرفاق الوصل',
+        payChargilyTitle: 'البطاقة الذهبية / CIB',
+        payChargilySub: 'عبر بوابة Chargily Pay',
+        codDisabledMsg: 'الدفع عند الاستلام غير متاح لأن حقيبتك تحتوي على منتجات رقمية. يرجى الدفع عبر بريدي موب أو بطاقة الذهبية/CIB.',
+        baridiInst: 'يرجى تحويل المبلغ الإجمالي إلى حساب RIP التالي:',
+        copyRip: 'نسخ RIP',
+        copiedRip: 'تم النسخ',
+        receiptLbl: 'صورة وصل التحويل (BaridiMob / CCP) *',
+        chargilyTitle: 'بوابة الدفع الإلكتروني Chargily Pay (وضع تجريبي)',
+        chargilySub: 'ستفتح واجهة الدفع الآمنة بالبطاقة الذهبية أو CIB عند تأكيد الطلب.',
+        shippingCostLbl: 'تكلفة التوصيل:',
+        totalDueLbl: 'الإجمالي المستحق:',
+        confirmOrderBtn: 'تأكيد الطلب الآن',
+        errName: 'يرجى إدخال الاسم الكامل (3 أحرف على الأقل)',
+        errPhone: 'يرجى إدخال رقم هاتف جزائري صحيح (05 / 06 / 07)',
+        errReceipt: 'يرجى رفع صورة وصل التحويل للمتابعة',
+        confTitle: 'تم استلام طلبك بنجاح',
+        confDesc: 'احتفظ برقم الطلب لمتابعة حالة الشحن أو الوصول للمنتجات الرقمية فور تأكيد الدفع.',
+        confOrderLbl: 'رقم الطلب المرجعي',
+        confTrackBtn: 'تتبع الطلب والملفات الرقمية',
+        confCloseBtn: 'متابعة التسوق',
+        trackTitle: 'تتبع الطلبات والمنتجات الرقمية',
+        trackPh: 'أدخل رقم الطلب مثل: VGN-2026-...',
+        trackBtn: 'بحث',
+        noOrdersFound: 'لا توجد طلبات مسجلة حالياً.',
+        statusPending: 'قيد المراجعة / انتظار الدفع',
+        statusConfirmed: 'مؤكد ومدفوع',
+        digitalUnlockedTitle: 'المحتوى الرقمي متاح الآن:',
+        digitalLockedNote: 'سيظهر رابط التحميل أو بيانات الحساب هنا فور تأكيد الإدارة لعملية الدفع.',
+        zoneNames: {
+          north: 'المنطقة 1: ولايات الشمال',
+          interior: 'المنطقة 2: الهضاب العليا والداخل',
+          south: 'المنطقة 3: ولايات الجنوب الكبير'
+        },
+        categories: {
+          all: 'جميع الفئات',
+          accessories: 'الإكسسوارات',
+          courses: 'الدورات التدريبية',
+          ecommerce: 'التجارة الإلكترونية',
+          food: 'المأكولات والحلويات'
+        },
+        subcategories: {
+          all: 'الكل',
+          accounts: 'حسابات رقمية',
+          digital_products: 'منتجات رقمية',
+          cakes: 'كيك وتورتات',
+          pastry: 'حلويات',
+          savory: 'مملحات'
+        }
+      },
+      en: {
+        topBarLeft: 'Insured delivery to all 58 Algerian Wilayas via ZR Express • Instant Digital Fulfillment',
+        tagline: 'Curated Algerian Lifestyle Maison',
+        navAcc: 'Accessories',
+        navCrs: 'Academy & Courses',
+        navEco: 'Digital Solutions',
+        navFood: 'Fine Patisserie',
+        trackOrder: 'Track Order',
+        admin: 'Admin',
+        langBtn: 'عربي',
+        cart: 'Bag',
+        heroEyebrow: 'Curated 2026 Collection • Algeria',
+        heroTitle: 'Refined Craftsmanship & Digital Excellence in One Destination',
+        heroSubtitle: 'From timeless accessories and freshly baked patisserie crafted within 24 hours, to specialized courses and instant-delivery digital assets.',
+        heroCtaPrimary: 'Explore Collection',
+        heroCtaSecondary: 'Fine Patisserie',
+        stat1Val: '58 Wilayas',
+        stat1Lbl: 'Insured nationwide delivery',
+        stat2Val: '24 Hours',
+        stat2Lbl: 'Fresh artisan preparation',
+        stat3Val: 'Instant Access',
+        stat3Lbl: 'Courses & digital products',
+        heroImg1Caption: 'Classic Timepieces & Leather',
+        heroImg2Caption: 'Artisanal Patisserie & Cakes',
+        heroImg3Caption: 'Academy & Digital Assets',
+        catSectionEyebrow: 'Departments',
+        catSectionTitle: 'Shop by Category',
+        catSectionSub: 'Select a department to browse products and sub-collections',
+        tileAccTitle: 'Accessories',
+        tileAccDesc: 'Curated watches, leather goods & everyday essentials',
+        tileCrsTitle: 'Courses',
+        tileCrsDesc: 'Masterclasses in software engineering, UI/UX & commerce',
+        tileEcoTitle: 'E-commerce',
+        tileEcoDesc: 'Verified digital accounts, e-books & design templates',
+        tileFoodTitle: 'Food & Patisserie',
+        tileFoodDesc: 'Artisanal cakes, traditional pastries & gourmet savories',
+        searchPlaceholder: 'Search the collection...',
+        subcatLabel: 'Sub-category:',
+        allProducts: 'All Products',
+        productsCount: (n) => `${n} items`,
+        emptyTitle: 'No matching products',
+        emptyDesc: 'Adjust your filters or clear the search query',
+        emptyReset: 'View All Products',
+        footerText: 'Vignis Stor, graduation project, 2026',
+        badgePhysical: 'Physical',
+        badgeDigital: 'Digital',
+        foodNotice: 'Made within 24 hours, non-refundable',
+        digitalNotice: 'Delivered after payment is confirmed',
+        addToCart: 'Add to Bag',
+        quickView: 'Quick View',
+        addedToast: 'Added to your shopping bag',
+        cartTitle: 'Shopping Bag',
+        cartSub: 'Review your selected pieces',
+        cartEmpty: 'Your shopping bag is empty',
+        cartEmptySub: 'Explore the collection and add your favorites',
+        subtotal: 'Subtotal:',
+        shippingNoteLbl: 'Shipping:',
+        shippingNoteVal: 'Calculated at checkout by Wilaya',
+        shippingFreeDigital: 'Complimentary (Digital-only order)',
+        checkoutBtn: 'Proceed to Checkout',
+        checkoutTitle: 'Checkout & Payment',
+        checkoutSubtitle: 'Provide delivery details and select your payment method',
+        bannerDigitalOnly: 'Digital-only bag — Zero shipping fees. Fulfilled immediately upon payment confirmation.',
+        bannerPhysical: 'Physical items included — Nationwide delivery across all 58 Wilayas via ZR Express.',
+        fullNameLbl: 'Full Name *',
+        fullNamePh: 'e.g. Amine Benali',
+        phoneLbl: 'Algerian Phone Number *',
+        wilayaLbl: 'Wilaya (All 58 Wilayas) *',
+        deliveryTypeLbl: 'Delivery Method *',
+        delHome: 'Home Delivery',
+        delDesk: 'ZR Express Office',
+        paymentLbl: 'Payment Method *',
+        payCodTitle: 'Cash on Delivery',
+        payCodSub: 'Physical items only',
+        payBaridiTitle: 'BaridiMob / CCP',
+        payBaridiSub: 'Bank transfer with receipt upload',
+        payChargilyTitle: 'Edahabia / CIB Card',
+        payChargilySub: 'Via Chargily Pay Gateway',
+        codDisabledMsg: 'Cash on Delivery is unavailable because your bag contains digital items. Please use BaridiMob/CCP or Edahabia/CIB.',
+        baridiInst: 'Please transfer the total amount to the following RIP account:',
+        copyRip: 'Copy RIP',
+        copiedRip: 'Copied',
+        receiptLbl: 'Transfer Receipt Image (BaridiMob / CCP) *',
+        chargilyTitle: 'Chargily Pay Electronic Gateway (Test Mode)',
+        chargilySub: 'A secure Edahabia / CIB sandbox terminal will launch upon confirmation.',
+        shippingCostLbl: 'Shipping Fee:',
+        totalDueLbl: 'Total Amount Due:',
+        confirmOrderBtn: 'Confirm Order',
+        errName: 'Please enter your full name (at least 3 characters)',
+        errPhone: 'Please enter a valid 10-digit Algerian phone number (05/06/07)',
+        errReceipt: 'Please upload your transfer receipt image to proceed',
+        confTitle: 'Order Confirmed',
+        confDesc: 'Keep your reference number to track delivery or unlock digital deliverables once payment is verified.',
+        confOrderLbl: 'Reference Order Number',
+        confTrackBtn: 'Track Order & Digital Access',
+        confCloseBtn: 'Continue Shopping',
+        trackTitle: 'Order Tracking & Digital Deliverables',
+        trackPh: 'Enter order number e.g. VGN-2026-...',
+        trackBtn: 'Search',
+        noOrdersFound: 'No orders recorded yet.',
+        statusPending: 'Pending Payment Verification',
+        statusConfirmed: 'Confirmed & Paid',
+        digitalUnlockedTitle: 'Digital Content Unlocked:',
+        digitalLockedNote: 'Your download link or account credentials will appear here once Admin verifies payment.',
+        zoneNames: {
+          north: 'Zone 1: Northern Wilayas',
+          interior: 'Zone 2: Interior & High Plateaus',
+          south: 'Zone 3: Southern Wilayas'
+        },
+        categories: {
+          all: 'All Departments',
+          accessories: 'Accessories',
+          courses: 'Courses',
+          ecommerce: 'E-commerce',
+          food: 'Food'
+        },
+        subcategories: {
+          all: 'All',
+          accounts: 'Accounts',
+          digital_products: 'Digital products',
+          cakes: 'Cakes',
+          pastry: 'Pastry',
+          savory: 'Savory'
+        }
+      }
+    };
+
+    /*************************************************************************
+     * 2. ALL 58 ALGERIAN WILAYAS & 3 SHIPPING ZONES
+     *************************************************************************/
+    const WILAYAS_58 = [
+      { code: '01', ar: 'أدرار', en: 'Adrar', zone: 'south' },
+      { code: '02', ar: 'الشلف', en: 'Chlef', zone: 'north' },
+      { code: '03', ar: 'الأغواط', en: 'Laghouat', zone: 'interior' },
+      { code: '04', ar: 'أم البواقي', en: 'Oum El Bouaghi', zone: 'interior' },
+      { code: '05', ar: 'باتنة', en: 'Batna', zone: 'interior' },
+      { code: '06', ar: 'بجاية', en: 'Béjaïa', zone: 'north' },
+      { code: '07', ar: 'بسكرة', en: 'Biskra', zone: 'interior' },
+      { code: '08', ar: 'بشار', en: 'Béchar', zone: 'south' },
+      { code: '09', ar: 'البليدة', en: 'Blida', zone: 'north' },
+      { code: '10', ar: 'البويرة', en: 'Bouira', zone: 'north' },
+      { code: '11', ar: 'تمنراست', en: 'Tamanrasset', zone: 'south' },
+      { code: '12', ar: 'تبسة', en: 'Tébessa', zone: 'interior' },
+      { code: '13', ar: 'تلمسان', en: 'Tlemcen', zone: 'north' },
+      { code: '14', ar: 'تيارت', en: 'Tiaret', zone: 'interior' },
+      { code: '15', ar: 'تيزي وزو', en: 'Tizi Ouzou', zone: 'north' },
+      { code: '16', ar: 'الجزائر', en: 'Algiers', zone: 'north' },
+      { code: '17', ar: 'الجلفة', en: 'Djelfa', zone: 'interior' },
+      { code: '18', ar: 'جيجل', en: 'Jijel', zone: 'north' },
+      { code: '19', ar: 'سطيف', en: 'Sétif', zone: 'interior' },
+      { code: '20', ar: 'سعيدة', en: 'Saïda', zone: 'interior' },
+      { code: '21', ar: 'سكيكدة', en: 'Skikda', zone: 'north' },
+      { code: '22', ar: 'سيدي بلعباس', en: 'Sidi Bel Abbès', zone: 'north' },
+      { code: '23', ar: 'عنابة', en: 'Annaba', zone: 'north' },
+      { code: '24', ar: 'قالمة', en: 'Guelma', zone: 'north' },
+      { code: '25', ar: 'قسنطينة', en: 'Constantine', zone: 'north' },
+      { code: '26', ar: 'المدية', en: 'Médéa', zone: 'north' },
+      { code: '27', ar: 'مستغانم', en: 'Mostaganem', zone: 'north' },
+      { code: '28', ar: 'المسيلة', en: 'M’Sila', zone: 'interior' },
+      { code: '29', ar: 'معسكر', en: 'Mascara', zone: 'north' },
+      { code: '30', ar: 'ورقلة', en: 'Ouargla', zone: 'south' },
+      { code: '31', ar: 'وهران', en: 'Oran', zone: 'north' },
+      { code: '32', ar: 'البيض', en: 'El Bayadh', zone: 'interior' },
+      { code: '33', ar: 'إليزي', en: 'Illizi', zone: 'south' },
+      { code: '34', ar: 'برج بوعريريج', en: 'Bordj Bou Arréridj', zone: 'interior' },
+      { code: '35', ar: 'بومرداس', en: 'Boumerdès', zone: 'north' },
+      { code: '36', ar: 'الطارف', en: 'El Tarf', zone: 'north' },
+      { code: '37', ar: 'تندوف', en: 'Tindouf', zone: 'south' },
+      { code: '38', ar: 'تيسمسيلت', en: 'Tissemsilt', zone: 'interior' },
+      { code: '39', ar: 'الوادي', en: 'El Oued', zone: 'south' },
+      { code: '40', ar: 'خنشلة', en: 'Khenchela', zone: 'interior' },
+      { code: '41', ar: 'سوق أهراس', en: 'Souk Ahras', zone: 'interior' },
+      { code: '42', ar: 'تيبازة', en: 'Tipaza', zone: 'north' },
+      { code: '43', ar: 'ميلة', en: 'Mila', zone: 'north' },
+      { code: '44', ar: 'عين الدفلى', en: 'Aïn Defla', zone: 'north' },
+      { code: '45', ar: 'النعامة', en: 'Naâma', zone: 'interior' },
+      { code: '46', ar: 'عين تموشنت', en: 'Aïn Témouchent', zone: 'north' },
+      { code: '47', ar: 'غرداية', en: 'Ghardaïa', zone: 'south' },
+      { code: '48', ar: 'غليزان', en: 'Relizane', zone: 'north' },
+      { code: '49', ar: 'تيميمون', en: 'Timimoun', zone: 'south' },
+      { code: '50', ar: 'برج باجي مختار', en: 'Bordj Badji Mokhtar', zone: 'south' },
+      { code: '51', ar: 'أولاد جلال', en: 'Ouled Djellal', zone: 'interior' },
+      { code: '52', ar: 'بني عباس', en: 'Béni Abbès', zone: 'south' },
+      { code: '53', ar: 'عين صالح', en: 'In Salah', zone: 'south' },
+      { code: '54', ar: 'عين قزام', en: 'In Guezzam', zone: 'south' },
+      { code: '55', ar: 'تقرت', en: 'Touggourt', zone: 'south' },
+      { code: '56', ar: 'جانت', en: 'Djanet', zone: 'south' },
+      { code: '57', ar: 'المغير', en: 'El M’Ghair', zone: 'south' },
+      { code: '58', ar: 'المنيعة', en: 'El Meniaa', zone: 'south' }
+    ];
+
+    const SHIPPING_RATES = {
+      north:    { home: 600,  desk: 400 },
+      interior: { home: 800,  desk: 550 },
+      south:    { home: 1200, desk: 850 }
+    };
+
+    /*************************************************************************
+     * 3. 15 REALISTIC PRODUCTS WITH HIGH-RESOLUTION EDITORIAL PHOTOGRAPHY
+     *************************************************************************/
+    const INITIAL_PRODUCTS = [
+      // 1-3: Accessories (Physical)
+      {
+        id: 'prod-01',
+        nameAr: 'ساعة كرونوغراف كلاسيكية بسوار جلدي',
+        nameEn: 'Vignis Heritage Chronograph Leather Watch',
+        descAr: 'هيكل من الفولاذ المقاوم للصدأ بزجاج ياقوتي مقاوم للخدش وسوار جلد طبيعي فاخر.',
+        descEn: 'Brushed stainless steel case with scratch-resistant sapphire crystal and full-grain calfskin strap.',
+        price: 12500,
+        category: 'accessories',
+        subcategory: '',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+      {
+        id: 'prod-02',
+        nameAr: 'حقيبة يد جلدية منظمة للاستخدام اليومي',
+        nameEn: 'Structured Full-Grain Leather Tote Bag',
+        descAr: 'تصميم معماري أنيق مصنوع يدوياً من الجلد الطبيعي مع جيب مبطن للحاسوب المحمول.',
+        descEn: 'Architectural silhouette handcrafted from supple leather with a dedicated padded laptop sleeve.',
+        price: 9800,
+        category: 'accessories',
+        subcategory: '',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+      {
+        id: 'prod-03',
+        nameAr: 'سماعات رأس لاسلكية بعزل صوتي فائق',
+        nameEn: 'Studio Reference ANC Wireless Headphones',
+        descAr: 'صوت نقي عالي الدقة مع تقنية إلغاء الضوضاء النشط وبطارية تدوم 35 ساعة.',
+        descEn: 'High-fidelity acoustic engineering with adaptive noise cancellation and 35-hour battery life.',
+        price: 11200,
+        category: 'accessories',
+        subcategory: '',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+
+      // 4-6: Courses (Digital)
+      {
+        id: 'prod-04',
+        nameAr: 'دورة هندسة وتطوير تطبيقات الويب الحديثة',
+        nameEn: 'Full-Stack Web Engineering Masterclass',
+        descAr: 'منهج تطبيقي شامل لبناء منصات ويب متكاملة باستخدام React وNode.js وقواعد البيانات.',
+        descEn: 'Comprehensive project-based curriculum covering modern React, Node.js, and scalable database architecture.',
+        price: 5500,
+        category: 'courses',
+        subcategory: '',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'https://academy.vignis-stor.dz/fullstack-2026 | Access Key: VGN-FS26'
+      },
+      {
+        id: 'prod-05',
+        nameAr: 'دورة إدارة وتوسيع التجارة الإلكترونية في الجزائر',
+        nameEn: 'Algerian E-Commerce & Logistics Blueprint',
+        descAr: 'استراتيجيات بناء العلامات التجارية، إدارة المخزون، وتحسين نسب تأكيد الطلبيات.',
+        descEn: 'End-to-end strategies for brand positioning, nationwide fulfillment, and conversion optimization.',
+        price: 4200,
+        category: 'courses',
+        subcategory: '',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'https://academy.vignis-stor.dz/dz-commerce | Access Key: VGN-EC26'
+      },
+      {
+        id: 'prod-06',
+        nameAr: 'دورة تصميم الهويات البصرية وتجربة المستخدم UI/UX',
+        nameEn: 'Editorial UI/UX & Brand Identity Systems',
+        descAr: 'تعلم تصميم الواجهات الرقمية الفاخرة وأنظمة التصميم الاحترافية عبر Figma.',
+        descEn: 'Master high-fashion digital interface design, typography systems, and prototyping in Figma.',
+        price: 4800,
+        category: 'courses',
+        subcategory: '',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'https://academy.vignis-stor.dz/uiux-editorial | Access Key: VGN-UX26'
+      },
+
+      // 7-10: E-commerce -> Accounts & Digital Products (Digital)
+      {
+        id: 'prod-07',
+        nameAr: 'اشتراك Canva Pro السنوي للفرق والمصممين',
+        nameEn: 'Canva Pro 1-Year Official Team Membership',
+        descAr: 'وصول كامل لمكتبة الخطوط والقوالب الاحترافية وأدوات الذكاء الاصطناعي لمدة 12 شهراً.',
+        descEn: 'Full 12-month access to premium brand kits, stock assets, and studio design tools.',
+        price: 1800,
+        category: 'ecommerce',
+        subcategory: 'accounts',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'https://canva.com/brand/join?invite=VIGNIS-MAISON-2026'
+      },
+      {
+        id: 'prod-08',
+        nameAr: 'حساب Coursera Plus السنوي للتعلم الأكاديمي',
+        nameEn: 'Coursera Plus 1-Year Verified Learning Account',
+        descAr: 'شهادات معتمدة من كبرى الجامعات العالمية في علوم الحاسوب وإدارة الأعمال.',
+        descEn: 'Unlimited access to accredited specializations and certificates from leading global universities.',
+        price: 3200,
+        category: 'ecommerce',
+        subcategory: 'accounts',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'Account: scholar26@vignis-edu.dz | Pass: Vignis#2026'
+      },
+      {
+        id: 'prod-09',
+        nameAr: 'نظام Notion المتكامل لإدارة المشاريع والشركات الناشئة',
+        nameEn: 'Executive Startup & Academic Notion Workspace',
+        descAr: 'قوالب احترافية جاهزة لتتبع المهام، المالية، وإدارة فرق العمل بكفاءة عالية.',
+        descEn: 'Complete operational OS for tracking sprints, finances, and academic milestones.',
+        price: 1500,
+        category: 'ecommerce',
+        subcategory: 'digital_products',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'https://notion.so/vignis-stor/Executive-Workspace-2026'
+      },
+      {
+        id: 'prod-10',
+        nameAr: 'كتاب إلكتروني: دليل بناء العلامات التجارية الرقمية',
+        nameEn: 'E-Book: Building Modern Digital Brands (PDF)',
+        descAr: 'مرجع عملي من 180 صفحة حول الهوية البصرية، التسعير، وتجربة العملاء.',
+        descEn: 'A 180-page practical playbook covering visual identity, pricing strategy, and customer retention.',
+        price: 1900,
+        category: 'ecommerce',
+        subcategory: 'digital_products',
+        type: 'digital',
+        image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=85',
+        digitalLink: 'https://cdn.vignis-stor.dz/publications/digital-brands-2026.pdf'
+      },
+
+      // 11-15: Food -> Cakes, Pastry, Savory (Physical, Made within 24h)
+      {
+        id: 'prod-11',
+        nameAr: 'تورتة الشوكولاتة الداكنة والبندق المحمص',
+        nameEn: 'Dark Valrhona Chocolate & Roasted Hazelnut Cake',
+        descAr: 'طبقات غنية من جناش الشوكولاتة البلجيكية وكريمة البندق المحمص، تُحضّر طازجة عند الطلب.',
+        descEn: 'Rich layers of Belgian dark chocolate ganache and praline cream, baked fresh to order.',
+        price: 4500,
+        category: 'food',
+        subcategory: 'cakes',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+      {
+        id: 'prod-12',
+        nameAr: 'كيكة الفستق الحلبي والتوت الأحمر الفاخرة',
+        nameEn: 'Sicilian Pistachio & Fresh Raspberry Entremet',
+        descAr: 'موس الفستق الطبيعي مع قلب التوت الطازج على قاعدة بسكويت مقرمش.',
+        descEn: 'Velvety roasted pistachio mousse layered with tart raspberry compote and almond sponge.',
+        price: 4900,
+        category: 'food',
+        subcategory: 'cakes',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+      {
+        id: 'prod-13',
+        nameAr: 'علبة بقلاوة جزائرية ملكية بالجوز واللوز (1 كغ)',
+        nameEn: 'Royal Algerian Walnut & Almond Baklava Box (1kg)',
+        descAr: 'عجينة مورقة مقرمشة محشوة بأجود أنواع الجوز واللوز ومسقية بعسل السدر الطبيعي.',
+        descEn: 'Crisp hand-layered filo pastry filled with roasted walnuts and almonds, glazed with pure honey.',
+        price: 3800,
+        category: 'food',
+        subcategory: 'pastry',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+      {
+        id: 'prod-14',
+        nameAr: 'تشكيلة ماكارون فرنسي حرفي (16 قطعة)',
+        nameEn: 'Artisanal French Macarons Coffret (16 Pieces)',
+        descAr: 'نكهات الفانيليا المدغشقرية، الفستق، الكراميل المملح، والشوكولاتة الداكنة.',
+        descEn: 'Delicate almond meringue shells filled with Madagascar vanilla, pistachio, and salted caramel.',
+        price: 2900,
+        category: 'food',
+        subcategory: 'pastry',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      },
+      {
+        id: 'prod-15',
+        nameAr: 'بوكس مملحات برستيج للضيافة والاستقبال (24 قطعة)',
+        nameEn: 'Gourmet Savory Canapés & Tartlets Platter (24 Pieces)',
+        descAr: 'تشكيلة راقية من الميني كيش، تارتليت السلمون المدخن، وفطائر الجبن المعتق.',
+        descEn: 'Assortment of mini quiches, smoked salmon tartlets, and aged gruyère puff pastries.',
+        price: 3400,
+        category: 'food',
+        subcategory: 'savory',
+        type: 'physical',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85',
+        digitalLink: ''
+      }
+    ];
+
+    /*************************************************************************
+     * 4. STATE & PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEYS = {
+      PRODUCTS: 'vignis_stor_products_v2',
+      ORDERS: 'vignis_stor_orders_v2',
+      CART: 'vignis_stor_cart_v2',
+      LANG: 'vignis_stor_lang_v2',
+      THEME: 'vignis_stor_theme_v2'
+    };
+
+    let state = {
+      lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'ar',
+      theme: localStorage.getItem(STORAGE_KEYS.THEME) || 'light',
+      products: [],
+      orders: [],
+      cart: [],
+      selectedCategory: 'all',
+      selectedSubcategory: 'all',
+      searchQuery: '',
+      isAdminLoggedIn: false,
+      adminTab: 'products',
+      pendingChargilyOrder: null,
+      uploadedReceiptBase64: '',
+      lastConfirmedOrderId: ''
+    };
+
+    function initDatabase() {
+      try {
+        const savedProds = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (savedProds) {
+          state.products = JSON.parse(savedProds);
+        } else {
+          state.products = [...INITIAL_PRODUCTS];
+          localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+        }
+
+        const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        state.cart = savedCart ? JSON.parse(savedCart) : [];
+      } catch (e) {
+        state.products = [...INITIAL_PRODUCTS];
+      }
+    }
+
+    function saveProductsToDB() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+    }
+    function saveOrdersToDB() {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+    }
+    function saveCartToDB() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+    }
+
+    /*************************************************************************
+     * 5. THEME & LANGUAGE MANAGEMENT
+     *************************************************************************/
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+      localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('top-bar-left').textContent = t.topBarLeft;
+      document.getElementById('header-tagline').textContent = t.tagline;
+      document.getElementById('nav-link-acc').textContent = t.navAcc;
+      document.getElementById('nav-link-crs').textContent = t.navCrs;
+      document.getElementById('nav-link-eco').textContent = t.navEco;
+      document.getElementById('nav-link-food').textContent = t.navFood;
+      document.getElementById('nav-track-text').textContent = t.trackOrder;
+      document.getElementById('nav-admin-text').textContent = t.admin;
+      document.getElementById('lang-toggle-label').textContent = t.langBtn;
+      document.getElementById('nav-cart-text').textContent = t.cart;
+
+      document.getElementById('hero-eyebrow').textContent = t.heroEyebrow;
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('hero-cta-primary').textContent = t.heroCtaPrimary;
+      document.getElementById('hero-cta-secondary').textContent = t.heroCtaSecondary;
+      document.getElementById('stat-1-val').textContent = t.stat1Val;
+      document.getElementById('stat-1-lbl').textContent = t.stat1Lbl;
+      document.getElementById('stat-2-val').textContent = t.stat2Val;
+      document.getElementById('stat-2-lbl').textContent = t.stat2Lbl;
+      document.getElementById('stat-3-val').textContent = t.stat3Val;
+      document.getElementById('stat-3-lbl').textContent = t.stat3Lbl;
+      document.getElementById('hero-img1-caption').textContent = t.heroImg1Caption;
+      document.getElementById('hero-img2-caption').textContent = t.heroImg2Caption;
+      document.getElementById('hero-img3-caption').textContent = t.heroImg3Caption;
+
+      document.getElementById('cat-section-eyebrow').textContent = t.catSectionEyebrow;
+      document.getElementById('cat-section-title').textContent = t.catSectionTitle;
+      document.getElementById('cat-section-sub').textContent = t.catSectionSub;
+      document.getElementById('tile-acc-title').textContent = t.tileAccTitle;
+      document.getElementById('tile-acc-desc').textContent = t.tileAccDesc;
+      document.getElementById('tile-crs-title').textContent = t.tileCrsTitle;
+      document.getElementById('tile-crs-desc').textContent = t.tileCrsDesc;
+      document.getElementById('tile-eco-title').textContent = t.tileEcoTitle;
+      document.getElementById('tile-eco-desc').textContent = t.tileEcoDesc;
+      document.getElementById('tile-food-title').textContent = t.tileFoodTitle;
+      document.getElementById('tile-food-desc').textContent = t.tileFoodDesc;
+
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('subcat-label').textContent = t.subcatLabel;
+      document.getElementById('empty-title').textContent = t.emptyTitle;
+      document.getElementById('empty-desc').textContent = t.emptyDesc;
+      document.getElementById('empty-reset-btn').textContent = t.emptyReset;
+      document.getElementById('footer-text').textContent = t.footerText;
+
+      document.getElementById('cart-drawer-title').textContent = t.cartTitle;
+      document.getElementById('cart-drawer-sub').textContent = t.cartSub;
+      document.getElementById('cart-subtotal-label').textContent = t.subtotal;
+      document.getElementById('cart-shipping-note-label').textContent = t.shippingNoteLbl;
+      document.getElementById('cart-checkout-btn').textContent = t.checkoutBtn;
+
+      document.getElementById('checkout-title').textContent = t.checkoutTitle;
+      document.getElementById('checkout-subtitle').textContent = t.checkoutSubtitle;
+      document.getElementById('lbl-fullname').textContent = t.fullNameLbl;
+      document.getElementById('chk-name').placeholder = t.fullNamePh;
+      document.getElementById('lbl-phone').textContent = t.phoneLbl;
+      document.getElementById('lbl-wilaya').textContent = t.wilayaLbl;
+      document.getElementById('lbl-delivery-type').textContent = t.deliveryTypeLbl;
+      document.getElementById('del-home-lbl').textContent = t.delHome;
+      document.getElementById('del-desk-lbl').textContent = t.delDesk;
+      document.getElementById('lbl-payment').textContent = t.paymentLbl;
+      document.getElementById('pay-cod-title').textContent = t.payCodTitle;
+      document.getElementById('pay-cod-sub').textContent = t.payCodSub;
+      document.getElementById('pay-baridi-title').textContent = t.payBaridiTitle;
+      document.getElementById('pay-baridi-sub').textContent = t.payBaridiSub;
+      document.getElementById('pay-chargily-title').textContent = t.payChargilyTitle;
+      document.getElementById('pay-chargily-sub').textContent = t.payChargilySub;
+      document.getElementById('baridi-inst').textContent = t.baridiInst;
+      document.getElementById('copy-rip-btn').textContent = t.copyRip;
+      document.getElementById('lbl-receipt').textContent = t.receiptLbl;
+      document.getElementById('chargily-inst-title').textContent = t.chargilyTitle;
+      document.getElementById('chargily-inst-sub').textContent = t.chargilySub;
+      document.getElementById('sum-sub-lbl').textContent = t.subtotal;
+      document.getElementById('sum-ship-lbl').textContent = t.shippingCostLbl;
+      document.getElementById('sum-tot-lbl').textContent = t.totalDueLbl;
+      document.getElementById('submit-order-btn').textContent = t.confirmOrderBtn;
+
+      document.getElementById('conf-title').textContent = t.confTitle;
+      document.getElementById('conf-desc').textContent = t.confDesc;
+      document.getElementById('conf-order-lbl').textContent = t.confOrderLbl;
+      document.getElementById('conf-track-btn').textContent = t.confTrackBtn;
+      document.getElementById('conf-close-btn').textContent = t.confCloseBtn;
+      document.getElementById('track-title').textContent = t.trackTitle;
+      document.getElementById('track-search-input').placeholder = t.trackPh;
+      document.getElementById('track-search-btn').textContent = t.trackBtn;
+
+      populateWilayaDropdown();
+      renderCategoryChips();
+      renderProducts();
+      renderCart();
+      if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+        recalculateCheckoutTotals();
+      }
+      if (!document.getElementById('track-modal').classList.contains('hidden')) {
+        renderTrackOrders();
+      }
+      if (state.isAdminLoggedIn) {
+        renderAdminProducts();
+        renderAdminOrders();
+      }
+    }
+
+    function formatPrice(amount) {
+      const formatted = Number(amount).toLocaleString('en-US');
+      return state.lang === 'ar' ? `${formatted} د.ج` : `${formatted} DZD`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-pinkBrand text-white'
+        : 'bg-inkBrand dark:bg-violetBrand text-white border border-white/15';
+      toast.className = `${bgClass} pointer-events-auto px-4 py-3 rounded-lg shadow-xl font-bold text-xs flex items-center justify-between gap-3 transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${message}</span><span class="w-1.5 h-1.5 rounded-full bg-goldBrand"></span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /*************************************************************************
+     * 6. CATALOG FILTERING, QUICK VIEW & RENDERING
+     *************************************************************************/
+    const CATEGORY_STRUCTURE = {
+      all: [],
+      accessories: [],
+      courses: [],
+      ecommerce: ['accounts', 'digital_products'],
+      food: ['cakes', 'pastry', 'savory']
+    };
+
+    function selectCategoryFromHero(cat) {
+      state.selectedCategory = cat;
+      state.selectedSubcategory = 'all';
+      renderCategoryChips();
+      renderProducts();
+      document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      state.selectedSubcategory = 'all';
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    function selectSubcategory(sub) {
+      state.selectedSubcategory = sub;
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      state.selectedCategory = 'all';
+      state.selectedSubcategory = 'all';
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    function renderCategoryChips() {
+      const t = I18N[state.lang];
+      const catContainer = document.getElementById('category-chips');
+      const cats = ['all', 'accessories', 'courses', 'ecommerce', 'food'];
+
+      catContainer.innerHTML = cats.map(cat => {
+        const active = state.selectedCategory === cat;
+        const cls = active
+          ? 'bg-inkBrand dark:bg-violetBrand text-white border-inkBrand dark:border-violetBrand'
+          : 'bg-lightBg dark:bg-darkBg text-inkBrand/80 dark:text-white/80 border-inkBrand/15 dark:border-white/15 hover:border-violetBrand';
+        return `
+          <button onclick="selectCategory('${cat}')" class="px-4 py-2 rounded-lg border text-xs font-bold tracking-wide transition ${cls}">
+            ${t.categories[cat]}
+          </button>
+        `;
+      }).join('');
+
+      const subWrapper = document.getElementById('subcategory-wrapper');
+      const subContainer = document.getElementById('subcategory-chips');
+      const subs = CATEGORY_STRUCTURE[state.selectedCategory] || [];
+
+      if (subs.length > 0) {
+        subWrapper.classList.remove('hidden');
+        const allSubs = ['all', ...subs];
+        subContainer.innerHTML = allSubs.map(sub => {
+          const active = state.selectedSubcategory === sub;
+          const cls = active
+            ? 'bg-violetBrand text-white border-violetBrand'
+            : 'bg-transparent text-inkBrand/75 dark:text-white/75 border-inkBrand/15 dark:border-white/15 hover:border-violetBrand';
+          return `
+            <button onclick="selectSubcategory('${sub}')" class="px-3 py-1 rounded border text-xs font-bold transition ${cls}">
+              ${t.subcategories[sub]}
+            </button>
+          `;
+        }).join('');
+      } else {
+        subWrapper.classList.add('hidden');
+      }
+    }
+
+    function openQuickView(productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+      const t = I18N[state.lang];
+      const isDigital = p.type === 'digital';
+      const isFood = p.category === 'food';
+
+      document.getElementById('qv-image').src = p.image;
+      const badge = document.getElementById('qv-badge');
+      badge.textContent = isDigital ? t.badgeDigital : t.badgePhysical;
+      badge.className = `absolute top-3 start-3 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider ${
+        isDigital ? 'bg-violetBrand text-white' : 'bg-inkBrand text-goldBrand'
+      }`;
+
+      document.getElementById('qv-category').textContent = p.subcategory
+        ? `${t.categories[p.category]} • ${t.subcategories[p.subcategory]}`
+        : t.categories[p.category];
+      document.getElementById('qv-title').textContent = state.lang === 'ar' ? p.nameAr : p.nameEn;
+      document.getElementById('qv-price').textContent = formatPrice(p.price);
+      document.getElementById('qv-desc').textContent = (state.lang === 'ar' ? p.descAr : p.descEn) || '';
+
+      const noticeEl = document.getElementById('qv-notice');
+      if (isFood) {
+        noticeEl.className = 'mt-4 p-3 rounded-lg text-xs font-bold bg-pinkBrand/10 text-pinkBrand border border-pinkBrand/25';
+        noticeEl.textContent = t.foodNotice;
+        noticeEl.classList.remove('hidden');
+      } else if (isDigital) {
+        noticeEl.className = 'mt-4 p-3 rounded-lg text-xs font-bold bg-violetBrand/10 text-violetBrand dark:text-goldBrand border border-violetBrand/25';
+        noticeEl.textContent = t.digitalNotice;
+        noticeEl.classList.remove('hidden');
+      } else {
+        noticeEl.classList.add('hidden');
+      }
+
+      const addBtn = document.getElementById('qv-add-btn');
+      addBtn.textContent = `${t.addToCart} — ${formatPrice(p.price)}`;
+      addBtn.onclick = () => {
+        addToCart(p.id);
+        closeQuickView();
+      };
+
+      document.getElementById('quickview-modal').classList.remove('hidden');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickview-modal').classList.add('hidden');
+    }
+
+    function renderProducts() {
+      const t = I18N[state.lang];
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+        const matchSub = state.selectedSubcategory === 'all' || p.subcategory === state.selectedSubcategory;
+        const matchSearch = !state.searchQuery ||
+          p.nameAr.toLowerCase().includes(state.searchQuery) ||
+          p.nameEn.toLowerCase().includes(state.searchQuery);
+        return matchCat && matchSub && matchSearch;
+      });
+
+      document.getElementById('catalog-heading').textContent =
+        state.selectedCategory === 'all' ? t.allProducts : t.categories[state.selectedCategory];
+      document.getElementById('results-count').textContent = t.productsCount(filtered.length);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const title = state.lang === 'ar' ? p.nameAr : p.nameEn;
+        const desc = (state.lang === 'ar' ? p.descAr : p.descEn) || '';
+        const isDigital = p.type === 'digital';
+        const isFood = p.category === 'food';
+
+        const typeBadge = isDigital
+          ? `<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-violetBrand text-white">${t.badgeDigital}</span>`
+          : `<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-inkBrand text-goldBrand">${t.badgePhysical}</span>`;
+
+        const catLabel = p.subcategory
+          ? `${t.categories[p.category]} / ${t.subcategories[p.subcategory]}`
+          : t.categories[p.category];
+
+        let complianceNote = '';
+        if (isFood) {
+          complianceNote = `<p class="mt-2.5 text-[11px] font-bold text-pinkBrand border-s-2 border-pinkBrand ps-2">${t.foodNotice}</p>`;
+        } else if (isDigital) {
+          complianceNote = `<p class="mt-2.5 text-[11px] font-bold text-violetBrand dark:text-goldBrand border-s-2 border-violetBrand dark:border-goldBrand ps-2">${t.digitalNotice}</p>`;
+        }
+
+        const fallbackImg = `https://placehold.co/600x600/1B1033/FFC857?text=${encodeURIComponent(p.nameEn)}`;
+
+        return `
+          <article class="group bg-white dark:bg-darkCard rounded-xl overflow-hidden border border-inkBrand/10 dark:border-white/10 hover:border-violetBrand/50 transition-all duration-300 flex flex-col">
+            <div onclick="openQuickView('${p.id}')" class="relative aspect-[4/4] overflow-hidden bg-lightBg dark:bg-darkBg cursor-pointer">
+              <img src="${p.image || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute top-3 start-3">
+                ${typeBadge}
+              </div>
+              <div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span class="block w-full py-2 rounded bg-white/95 dark:bg-inkBrand/95 text-inkBrand dark:text-white text-center text-xs font-bold shadow">
+                  ${t.quickView}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-inkBrand/50 dark:text-white/50 tracking-wide">${catLabel}</span>
+                <h3 onclick="openQuickView('${p.id}')" class="text-base font-extrabold mt-1 leading-snug line-clamp-2 cursor-pointer hover:text-violetBrand dark:hover:text-goldBrand transition">${title}</h3>
+                <p class="text-xs text-inkBrand/65 dark:text-white/65 mt-1.5 line-clamp-2 leading-relaxed">${desc}</p>
+                ${complianceNote}
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-inkBrand/10 dark:border-white/10 flex items-center justify-between gap-2">
+                <span class="text-base sm:text-lg font-extrabold text-inkBrand dark:text-white">${formatPrice(p.price)}</span>
+                <button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-lg bg-violetBrand hover:bg-violetBrand/90 text-white font-bold text-xs transition">
+                  ${t.addToCart}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 7. CART DRAWER LOGIC
+     *************************************************************************/
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full', 'rtl:-translate-x-full');
+        renderCart();
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full', 'rtl:-translate-x-full');
+      }
+    }
+
+    function addToCart(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+      saveCartToDB();
+      renderCart();
+      showToast(I18N[state.lang].addedToast);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveCartToDB();
+      renderCart();
+    }
+
+    function getCartDetailedItems() {
+      return state.cart
+        .map(item => {
+          const product = state.products.find(p => p.id === item.productId);
+          return product ? { ...product, qty: item.qty } : null;
+        })
+        .filter(Boolean);
+    }
+
+    function renderCart() {
+      const t = I18N[state.lang];
+      const items = getCartDetailedItems();
+      const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (items.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <h4 class="text-base font-extrabold mb-1">${t.cartEmpty}</h4>
+            <p class="text-xs text-inkBrand/60 dark:text-white/60">${t.cartEmptySub}</p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+      const hasPhysical = items.some(i => i.type === 'physical');
+
+      container.innerHTML = items.map(item => {
+        subtotal += item.price * item.qty;
+        const title = state.lang === 'ar' ? item.nameAr : item.nameEn;
+        const badge = item.type === 'digital' ? t.badgeDigital : t.badgePhysical;
+        return `
+          <div class="p-3 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/10 dark:border-white/10 flex items-center gap-3">
+            <img src="${item.image}" onerror="this.src='https://placehold.co/120x120/1B1033/FFC857?text=V'" alt="${title}" class="w-16 h-16 rounded object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-violetBrand dark:text-goldBrand">${badge}</span>
+              <h4 class="text-xs sm:text-sm font-extrabold truncate mt-0.5">${title}</h4>
+              <p class="text-xs font-bold text-inkBrand/75 dark:text-white/75 mt-0.5">${formatPrice(item.price)}</p>
+            </div>
+            <div class="flex items-center gap-1 bg-white dark:bg-darkCard px-1.5 py-1 rounded border border-inkBrand/15">
+              <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded hover:bg-inkBrand/10 font-bold text-xs">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded hover:bg-inkBrand/10 font-bold text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal-val').textContent = formatPrice(subtotal);
+      document.getElementById('cart-shipping-note-val').textContent =
+        hasPhysical ? t.shippingNoteVal : t.shippingFreeDigital;
+    }
+
+    /*************************************************************************
+     * 8. ALGERIAN CHECKOUT (58 WILAYAS, ZONES, COD / BARIDIMOB / CHARGILY)
+     *************************************************************************/
+    function populateWilayaDropdown() {
+      const select = document.getElementById('chk-wilaya');
+      const currentVal = select.value || '16';
+      select.innerHTML = WILAYAS_58.map(w => {
+        const label = state.lang === 'ar'
+          ? `${w.code} - ${w.ar} (${w.en})`
+          : `${w.code} - ${w.en} (${w.ar})`;
+        return `<option value="${w.code}">${label}</option>`;
+      }).join('');
+      select.value = currentVal;
+    }
+
+    function openCheckoutModal() {
+      const items = getCartDetailedItems();
+      if (items.length === 0) return;
+
+      toggleCartDrawer(false);
+      state.uploadedReceiptBase64 = '';
+      document.getElementById('receipt-preview').classList.add('hidden');
+      document.getElementById('chk-receipt').value = '';
+      document.getElementById('err-name').classList.add('hidden');
+      document.getElementById('err-phone').classList.add('hidden');
+      document.getElementById('err-receipt').classList.add('hidden');
+
+      const hasPhysical = items.some(i => i.type === 'physical');
+      const hasDigital = items.some(i => i.type === 'digital');
+      const t = I18N[state.lang];
+
+      const banner = document.getElementById('checkout-cart-type-banner');
+      const shippingFields = document.getElementById('physical-shipping-fields');
+      const codRadio = document.getElementById('pay-cod');
+      const codDisabledMsg = document.getElementById('cod-disabled-msg');
+
+      if (hasPhysical) {
+        banner.className = 'p-3.5 rounded-lg text-xs font-bold bg-violetBrand/10 border-violetBrand/25 text-violetBrand dark:text-goldBrand';
+        banner.textContent = t.bannerPhysical;
+        shippingFields.classList.remove('hidden');
+      } else {
+        banner.className = 'p-3.5 rounded-lg text-xs font-bold bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400';
+        banner.textContent = t.bannerDigitalOnly;
+        shippingFields.classList.add('hidden');
+      }
+
+      if (hasDigital) {
+        codRadio.disabled = true;
+        codRadio.checked = false;
+        document.getElementById('pay-baridi').checked = true;
+        codDisabledMsg.textContent = t.codDisabledMsg;
+        codDisabledMsg.classList.remove('hidden');
+      } else {
+        codRadio.disabled = false;
+        codRadio.checked = true;
+        codDisabledMsg.classList.add('hidden');
+      }
+
+      handlePaymentMethodChange();
+      recalculateCheckoutTotals();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function handlePaymentMethodChange() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+      document.getElementById('baridimob-box').classList.toggle('hidden', method !== 'baridimob');
+      document.getElementById('chargily-box').classList.toggle('hidden', method !== 'chargily');
+    }
+
+    function recalculateCheckoutTotals() {
+      const t = I18N[state.lang];
+      const items = getCartDetailedItems();
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const hasPhysical = items.some(i => i.type === 'physical');
+
+      let shipping = 0;
+      if (hasPhysical) {
+        const wilayaCode = document.getElementById('chk-wilaya').value || '16';
+        const wilayaObj = WILAYAS_58.find(w => w.code === wilayaCode) || WILAYAS_58[15];
+        const delType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'home';
+        shipping = SHIPPING_RATES[wilayaObj.zone][delType];
+        document.getElementById('zone-badge-info').textContent = `${t.zoneNames[wilayaObj.zone]} • ${formatPrice(shipping)}`;
+      }
+
+      const total = subtotal + shipping;
+      document.getElementById('sum-sub-val').textContent = formatPrice(subtotal);
+      document.getElementById('sum-ship-val').textContent = hasPhysical ? formatPrice(shipping) : t.shippingFreeDigital;
+      document.getElementById('sum-tot-val').textContent = formatPrice(total);
+
+      return { subtotal, shipping, total, hasPhysical };
+    }
+
+    function copyRIP() {
+      const rip = '00799999002481920455';
+      const temp = document.createElement('textarea');
+      temp.value = rip;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      document.getElementById('copy-rip-btn').textContent = I18N[state.lang].copiedRip;
+      setTimeout(() => {
+        document.getElementById('copy-rip-btn').textContent = I18N[state.lang].copyRip;
+      }, 2000);
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.uploadedReceiptBase64 = e.target.result;
+        const preview = document.getElementById('receipt-preview');
+        preview.src = state.uploadedReceiptBase64;
+        preview.classList.remove('hidden');
+        document.getElementById('err-receipt').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      const t = I18N[state.lang];
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim().replace(/\s+/g, '');
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+
+      let valid = true;
+      if (name.length < 3) {
+        document.getElementById('err-name').textContent = t.errName;
+        document.getElementById('err-name').classList.remove('hidden');
+        valid = false;
+      } else {
+        document.getElementById('err-name').classList.add('hidden');
+      }
+
+      if (!/^(05|06|07)[0-9]{8}$/.test(phone)) {
+        document.getElementById('err-phone').textContent = t.errPhone;
+        document.getElementById('err-phone').classList.remove('hidden');
+        valid = false;
+      } else {
+        document.getElementById('err-phone').classList.add('hidden');
+      }
+
+      if (paymentMethod === 'baridimob' && !state.uploadedReceiptBase64) {
+        document.getElementById('err-receipt').textContent = t.errReceipt;
+        document.getElementById('err-receipt').classList.remove('hidden');
+        valid = false;
+      } else {
+        document.getElementById('err-receipt').classList.add('hidden');
+      }
+
+      if (!valid) return;
+
+      const { subtotal, shipping, total, hasPhysical } = recalculateCheckoutTotals();
+      const wilayaCode = document.getElementById('chk-wilaya').value || '16';
+      const wilayaObj = WILAYAS_58.find(w => w.code === wilayaCode);
+      const deliveryType = hasPhysical
+        ? (document.querySelector('input[name="deliveryType"]:checked')?.value || 'home')
+        : 'digital';
+
+      const orderNumber = `VGN-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const newOrder = {
+        id: orderNumber,
+        customerName: name,
+        phone,
+        wilaya: hasPhysical ? `${wilayaObj.code} - ${wilayaObj.ar} / ${wilayaObj.en}` : 'Digital Fulfillment',
+        deliveryType,
+        paymentMethod,
+        receiptImage: paymentMethod === 'baridimob' ? state.uploadedReceiptBase64 : '',
+        items: getCartDetailedItems(),
+        subtotal,
+        shipping,
+        total,
+        status: 'pending',
+        createdAt: new Date().toLocaleString()
+      };
+
+      if (paymentMethod === 'chargily') {
+        state.pendingChargilyOrder = newOrder;
+        document.getElementById('cg-amount').textContent = formatPrice(total);
+        document.getElementById('chargily-gateway-modal').classList.remove('hidden');
+      } else {
+        finalizeOrderCreation(newOrder);
+      }
+    }
+
+    function cancelChargilyPayment() {
+      state.pendingChargilyOrder = null;
+      document.getElementById('chargily-gateway-modal').classList.add('hidden');
+    }
+
+    function confirmChargilyPayment() {
+      if (!state.pendingChargilyOrder) return;
+      document.getElementById('chargily-gateway-modal').classList.add('hidden');
+      finalizeOrderCreation(state.pendingChargilyOrder);
+      state.pendingChargilyOrder = null;
+    }
+
+    function finalizeOrderCreation(order) {
+      state.orders.unshift(order);
+      saveOrdersToDB();
+
+      state.cart = [];
+      saveCartToDB();
+      renderCart();
+
+      state.lastConfirmedOrderId = order.id;
+      closeCheckoutModal();
+      document.getElementById('conf-order-number').textContent = order.id;
+      document.getElementById('confirmation-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById('confirmation-modal').classList.add('hidden');
+    }
+
+    function openTrackWithOrder() {
+      closeConfirmationModal();
+      openTrackModal(state.lastConfirmedOrderId);
+    }
+
+    /*************************************************************************
+     * 9. ORDER TRACKER & DIGITAL DELIVERABLES
+     *************************************************************************/
+    function openTrackModal(prefillOrder = '') {
+      document.getElementById('track-modal').classList.remove('hidden');
+      const input = document.getElementById('track-search-input');
+      if (prefillOrder) input.value = prefillOrder;
+      renderTrackOrders(input.value.trim());
+    }
+
+    function closeTrackModal() {
+      document.getElementById('track-modal').classList.add('hidden');
+    }
+
+    function searchOrderByNumber() {
+      const q = document.getElementById('track-search-input').value.trim();
+      renderTrackOrders(q);
+    }
+
+    function renderTrackOrders(filterQuery = '') {
+      const t = I18N[state.lang];
+      const container = document.getElementById('track-orders-list');
+      const list = filterQuery
+        ? state.orders.filter(o => o.id.toLowerCase().includes(filterQuery.toLowerCase()))
+        : state.orders;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs font-bold text-inkBrand/60 dark:text-white/60">${t.noOrdersFound}</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(order => {
+        const isConfirmed = order.status === 'confirmed';
+        const statusBadge = isConfirmed
+          ? `<span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold">${t.statusConfirmed}</span>`
+          : `<span class="px-2.5 py-1 rounded bg-goldBrand/25 text-inkBrand dark:text-goldBrand text-[11px] font-bold">${t.statusPending}</span>`;
+
+        const itemsHtml = order.items.map(item => {
+          const name = state.lang === 'ar' ? item.nameAr : item.nameEn;
+          let digitalSection = '';
+          if (item.type === 'digital') {
+            if (isConfirmed) {
+              digitalSection = `
+                <div class="mt-2 p-2.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-xs">
+                  <div class="font-extrabold text-emerald-700 dark:text-emerald-300">${t.digitalUnlockedTitle}</div>
+                  <div class="font-mono font-bold mt-1 break-all select-all" dir="ltr">${item.digitalLink || 'https://vignis-stor.dz/access'}</div>
+                </div>
+              `;
+            } else {
+              digitalSection = `
+                <div class="mt-2 p-2 rounded bg-violetBrand/10 text-violetBrand dark:text-goldBrand text-[11px] font-semibold">
+                  ${t.digitalLockedNote}
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div class="py-2 border-b last:border-b-0 border-inkBrand/10 dark:border-white/10">
+              <div class="flex justify-between text-xs font-bold">
+                <span>${name} × ${item.qty}</span>
+                <span>${formatPrice(item.price * item.qty)}</span>
+              </div>
+              ${digitalSection}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="p-4 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/10 dark:border-white/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-extrabold text-sm text-violetBrand dark:text-goldBrand">${order.id}</span>
+                <p class="text-[11px] font-semibold opacity-65">${order.customerName} • ${order.wilaya}</p>
+              </div>
+              ${statusBadge}
+            </div>
+            <div>${itemsHtml}</div>
+            <div class="flex justify-between text-xs font-extrabold pt-1">
+              <span>${t.totalDueLbl}</span>
+              <span>${formatPrice(order.total)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 10. ADMIN PANEL (AUTH, CRUD PRODUCTS, CONFIRM PAYMENTS)
+     *************************************************************************/
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      if (state.isAdminLoggedIn) {
+        showAdminDashboard();
+      } else {
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+        document.getElementById('admin-logout-btn').classList.add('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user').value.trim();
+      const pass = document.getElementById('admin-pass').value.trim();
+      if (user === 'admin' && pass === 'vignis2026') {
+        state.isAdminLoggedIn = true;
+        document.getElementById('admin-login-err').classList.add('hidden');
+        showAdminDashboard();
+      } else {
+        const err = document.getElementById('admin-login-err');
+        err.textContent = state.lang === 'ar'
+          ? 'بيانات الدخول غير صحيحة (admin / vignis2026)'
+          : 'Invalid credentials (admin / vignis2026)';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      state.isAdminLoggedIn = false;
+      openAdminModal();
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      document.getElementById('admin-logout-btn').classList.remove('hidden');
+      updateAdminSubcatOptions();
+      toggleAdminDigitalField();
+      renderAdminProducts();
+      renderAdminOrders();
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      const isProd = tab === 'products';
+      document.getElementById('admin-tab-products').classList.toggle('hidden', !isProd);
+      document.getElementById('admin-tab-orders').classList.toggle('hidden', isProd);
+
+      document.getElementById('tab-btn-products').className = isProd
+        ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-violetBrand text-white transition'
+        : 'px-4 py-2 rounded-lg text-xs font-extrabold bg-lightBg dark:bg-darkBg transition';
+      document.getElementById('tab-btn-orders').className = !isProd
+        ? 'px-4 py-2 rounded-lg text-xs font-extrabold bg-violetBrand text-white transition'
+        : 'px-4 py-2 rounded-lg text-xs font-extrabold bg-lightBg dark:bg-darkBg transition';
+    }
+
+    function updateAdminSubcatOptions() {
+      const cat = document.getElementById('p-cat').value;
+      const subSelect = document.getElementById('p-subcat');
+      const subs = CATEGORY_STRUCTURE[cat] || [];
+      if (subs.length === 0) {
+        subSelect.innerHTML = `<option value="">— None / لا يوجد —</option>`;
+      } else {
+        subSelect.innerHTML = subs.map(s => `<option value="${s}">${I18N.en.subcategories[s]} / ${I18N.ar.subcategories[s]}</option>`).join('');
+      }
+    }
+
+    function toggleAdminDigitalField() {
+      const type = document.getElementById('p-type').value;
+      document.getElementById('admin-digital-secret-wrap').classList.toggle('hidden', type !== 'digital');
+    }
+
+    function handleAdminImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById('p-img-url').value = e.target.result;
+        showToast(state.lang === 'ar' ? 'تم تحميل الصورة بنجاح' : 'Image uploaded');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('prod-edit-id').value;
+      const nameAr = document.getElementById('p-name-ar').value.trim();
+      const nameEn = document.getElementById('p-name-en').value.trim();
+      const price = Number(document.getElementById('p-price').value);
+      const category = document.getElementById('p-cat').value;
+      const subcategory = document.getElementById('p-subcat').value;
+      const type = document.getElementById('p-type').value;
+      const image = document.getElementById('p-img-url').value.trim() || `https://placehold.co/600x600/1B1033/FFC857?text=${encodeURIComponent(nameEn)}`;
+      const digitalLink = type === 'digital' ? document.getElementById('p-digital-link').value.trim() : '';
+
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          state.products[idx] = { ...state.products[idx], id: editId, nameAr, nameEn, price, category, subcategory, type, image, digitalLink };
+        }
+      } else {
+        state.products.unshift({
+          id: `prod-${Date.now()}`,
+          nameAr,
+          nameEn,
+          descAr: 'منتج منتقى بعناية ضمن تشكيلة دار فيغنيس.',
+          descEn: 'Curated piece from the Vignis Stor collection.',
+          price,
+          category,
+          subcategory,
+          type,
+          image,
+          digitalLink
+        });
+      }
+
+      saveProductsToDB();
+      resetProductForm();
+      renderAdminProducts();
+      renderProducts();
+      showToast(state.lang === 'ar' ? 'تم حفظ المنتج بنجاح' : 'Product saved');
+    }
+
+    function editAdminProduct(id) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('prod-edit-id').value = p.id;
+      document.getElementById('p-name-ar').value = p.nameAr;
+      document.getElementById('p-name-en').value = p.nameEn;
+      document.getElementById('p-price').value = p.price;
+      document.getElementById('p-cat').value = p.category;
+      updateAdminSubcatOptions();
+      document.getElementById('p-subcat').value = p.subcategory || '';
+      document.getElementById('p-type').value = p.type;
+      toggleAdminDigitalField();
+      document.getElementById('p-img-url').value = p.image;
+      document.getElementById('p-digital-link').value = p.digitalLink || '';
+
+      document.getElementById('prod-form-heading').textContent = state.lang === 'ar' ? 'تعديل المنتج' : 'Edit Product';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('admin-dashboard-view').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteAdminProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveProductsToDB();
+      renderAdminProducts();
+      renderProducts();
+      renderCart();
+      showToast(state.lang === 'ar' ? 'تم حذف المنتج' : 'Product deleted');
+    }
+
+    function resetProductForm() {
+      document.getElementById('admin-product-form').reset();
+      document.getElementById('prod-edit-id').value = '';
+      document.getElementById('prod-form-heading').textContent = state.lang === 'ar' ? '+ إضافة منتج جديد' : '+ Add New Product';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      updateAdminSubcatOptions();
+      toggleAdminDigitalField();
+    }
+
+    function renderAdminProducts() {
+      const t = I18N[state.lang];
+      document.getElementById('tab-btn-products').textContent = `${state.lang === 'ar' ? 'المنتجات' : 'Products'} (${state.products.length})`;
+      const list = document.getElementById('admin-products-list');
+      list.innerHTML = state.products.map(p => {
+        const title = state.lang === 'ar' ? p.nameAr : p.nameEn;
+        return `
+          <div class="p-3 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/1B1033/FFC857?text=V'" class="w-14 h-14 rounded object-cover shrink-0" />
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${p.type === 'digital' ? 'bg-violetBrand text-white' : 'bg-inkBrand text-goldBrand'}">
+                  ${p.type === 'digital' ? t.badgeDigital : t.badgePhysical}
+                </span>
+                <h5 class="text-xs sm:text-sm font-extrabold truncate mt-1">${title}</h5>
+                <p class="text-xs font-bold text-inkBrand/70 dark:text-white/70">${formatPrice(p.price)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded bg-violetBrand/15 text-violetBrand dark:text-goldBrand text-xs font-bold hover:bg-violetBrand hover:text-white transition">
+                ${state.lang === 'ar' ? 'تعديل' : 'Edit'}
+              </button>
+              <button onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded bg-pinkBrand/15 text-pinkBrand text-xs font-bold hover:bg-pinkBrand hover:text-white transition">
+                ${state.lang === 'ar' ? 'حذف' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function confirmOrderPayment(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = 'confirmed';
+      saveOrdersToDB();
+      renderAdminOrders();
+      showToast(state.lang === 'ar' ? 'تم تأكيد الدفع وفتح المحتوى الرقمي للزبون' : 'Payment confirmed & digital access unlocked');
+    }
+
+    function renderAdminOrders() {
+      const t = I18N[state.lang];
+      document.getElementById('tab-btn-orders').textContent = `${state.lang === 'ar' ? 'الطلبات' : 'Orders'} (${state.orders.length})`;
+      const container = document.getElementById('admin-orders-list');
+
+      if (state.orders.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-xs font-bold opacity-60">${t.noOrdersFound}</div>`;
+        return;
+      }
+
+      container.innerHTML = state.orders.map(order => {
+        const isConfirmed = order.status === 'confirmed';
+        const receiptBlock = order.receiptImage
+          ? `<div class="mt-2"><span class="text-[11px] font-bold block mb-1">وصل الدفع المرفق:</span><img src="${order.receiptImage}" class="h-24 rounded border border-inkBrand/20 object-cover cursor-pointer" onclick="window.open(this.src)" /></div>`
+          : '';
+
+        return `
+          <div class="p-4 rounded-lg bg-lightBg dark:bg-darkBg border border-inkBrand/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-extrabold text-sm text-violetBrand dark:text-goldBrand">${order.id}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isConfirmed ? 'bg-emerald-500/15 text-emerald-700' : 'bg-goldBrand/30 text-inkBrand dark:text-goldBrand'}">
+                  ${isConfirmed ? t.statusConfirmed : t.statusPending}
+                </span>
+              </div>
+              <p class="text-xs font-bold">${order.customerName} • <span dir="ltr">${order.phone}</span></p>
+              <p class="text-xs opacity-75">${order.wilaya} | ${order.paymentMethod.toUpperCase()} | <strong>${formatPrice(order.total)}</strong></p>
+              ${receiptBlock}
+            </div>
+            <div>
+              ${!isConfirmed
+                ? `<button onclick="confirmOrderPayment('${order.id}')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                    ${state.lang === 'ar' ? 'تأكيد الدفع' : 'Confirm Payment'}
+                  </button>`
+                : `<span class="text-xs font-extrabold text-emerald-600">${state.lang === 'ar' ? 'تم التأكيد' : 'Confirmed'}</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetDemoDatabase() {
+      state.products = [...INITIAL_PRODUCTS];
+      saveProductsToDB();
+      renderAdminProducts();
+      renderProducts();
+      showToast(state.lang === 'ar' ? 'تمت استعادة الكتالوج الافتراضي' : 'Default catalog restored');
+    }
+
+    /*************************************************************************
+     * 11. BOOTSTRAP APPLICATION
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      initDatabase();
+      applyTheme();
+      applyLanguage();
+    });
+  </script>
+</body>
+</html>
